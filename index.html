@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Longer, Planning Smarter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<style>:root{
+  --page:#dfe3e5;--bg:#f4f6f6;--card:#fff;--line:#dce2e4;
+  --ink:#16262b;--mut:#56676d;--dim:#8a979c;
+  --tea:#0e7c7a;--tea2:#3aa6a2;--teabg:#e2f0ef;
+  --blu:#5b7f9c;--rst:#c0573e;--gry:#9aa7ab;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9eeee;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* living background: soft teal light that drifts and follows the deck */
+#bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,#d9ecea 0%,#eef2f2 55%,#f5f7f7 100%)}
+#bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform;transition:transform 2.4s var(--ease)}
+#bg .b1{width:62vw;height:62vw;left:-14vw;top:-26vw;background:radial-gradient(circle,#bfe3df,transparent 68%);transform:translate(calc(var(--p,0)*18vw + var(--mx,0)*-14px),calc(var(--p,0)*10vh + var(--my,0)*-14px));animation:drift1 26s ease-in-out infinite alternate}
+#bg .b2{width:52vw;height:52vw;right:-16vw;bottom:-24vw;background:radial-gradient(circle,#9fd5cf,transparent 66%);transform:translate(calc(var(--p,0)*-16vw + var(--mx,0)*10px),calc(var(--p,0)*-8vh + var(--my,0)*10px));animation:drift2 32s ease-in-out infinite alternate}
+#bg .b3{width:34vw;height:34vw;left:44vw;top:30vh;background:radial-gradient(circle,#dfe7e8,transparent 70%);opacity:.8;animation:drift1 40s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{margin-left:5vw;margin-top:4vh}}
+@keyframes drift2{to{margin-right:6vw;margin-bottom:-5vh}}
+#grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;perspective:2200px}
+.slide{position:absolute;inset:0;padding:84px 120px 116px;display:flex;flex-direction:column;gap:36px;opacity:0;visibility:hidden;transform:translateZ(-380px) rotateX(4deg);filter:blur(12px);
+  transition:opacity .7s var(--ease),transform 1.1s var(--ease),filter .8s var(--ease),visibility 0s linear 1.1s}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .8s var(--ease) .08s,transform 1.2s var(--ease) .04s,filter .9s var(--ease) .06s,visibility 0s}
+.slide.leaving{opacity:0;visibility:visible;transform:translateZ(260px);filter:blur(14px);transition:opacity .6s var(--ease),transform 1s var(--ease),filter .7s var(--ease),visibility 0s linear 1s}
+#stage.back .slide.leaving{transform:translateZ(-380px)}
+
+/* entrance */
+.fx{opacity:0;transform:translateY(26px);filter:blur(6px)}
+.active .fx{animation:up .9s var(--ease) both;animation-delay:calc(var(--d,0s) + .25s)}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.card.fx{transform:translateY(34px) rotateX(8deg) scale(.98);transform-origin:50% 100%}
+
+/* headline letters rise out of a mask */
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}
+.split .lt{display:inline-block;transform:translateY(105%);opacity:0}
+.active .split .lt{animation:chIn .9s var(--ease) both;animation-delay:calc(.12s + var(--i)*16ms)}
+@keyframes chIn{to{transform:none;opacity:1}}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--tea)}
+.gr,.grd{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box}
+.grd{transform-origin:50% 0}
+.active .gr,.active .grd{animation:grow .8s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes grow{to{transform:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.active .draw{animation:draw 1.6s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* type */
+.hd{flex:none}
+.kicker,.kk,.ch{font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tea)}
+.kk{display:block;font-size:15px;color:var(--mut)}
+.kk.tea{color:var(--tea)}
+.hd h2{font-family:var(--serif);font-weight:600;font-size:76px;line-height:1.04;letter-spacing:-.01em;margin:14px 0 0}
+.sub{font-size:28px;color:var(--mut);margin:14px 0 0;line-height:1.35}
+.bd{flex:1;min-height:0;display:grid;gap:28px}
+.ft{position:absolute;left:120px;right:120px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:16px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+.ft .src{flex:1;font-size:15px;line-height:1.35;color:var(--dim)}
+.ft span:last-child{white-space:nowrap}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:28px 32px;
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(14,90,88,.07),0 2px 4px rgba(14,60,62,.04),0 24px 48px -28px rgba(14,60,62,.32);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(14,90,88,.1),0 4px 8px rgba(14,60,62,.05),0 34px 60px -30px rgba(14,60,62,.4)}
+.card.hi{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(226,242,240,.82));box-shadow:0 0 0 1.5px var(--tea),0 1px 0 rgba(255,255,255,.9) inset,0 28px 56px -26px rgba(14,124,122,.5)}
+.card p{margin:0}
+.card .ch{margin-bottom:12px}
+.card p,.lead{font-size:27px;line-height:1.4;color:var(--ink)}
+b{font-weight:700}
+.lead b,.card p b{color:var(--tea)}
+.lead{font-size:32px;margin:0}
+.dn,.rs{color:var(--rst)!important}
+.up{color:var(--tea)}
+.ic{width:34px;height:34px;flex:none;fill:none;stroke:var(--tea);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.no{stroke:var(--gry)}
+.lcol{display:flex;flex-direction:column;gap:22px;min-height:0}
+.side{display:flex;flex-direction:column;gap:18px}
+.call{padding:22px 28px}
+.call>b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-top:6px}
+.call>b.g{color:var(--mut)}
+.call>span:not(.kk),.call>p+span{display:block;font-size:22px;color:var(--mut);line-height:1.35;margin-top:4px}
+.call strong{color:var(--ink)}
+.call .t{font-size:28px;font-weight:600;margin-top:6px}
+.band{display:flex;align-items:center;gap:20px;padding:22px 30px;border-radius:12px;background:var(--teabg);color:var(--ink);font-size:30px;font-weight:500}
+.band b{color:var(--tea)}
+.band.sm{display:block;font-size:24px;padding:18px 24px;line-height:1.4}
+svg .lead{stroke:var(--gry);stroke-width:1.2;stroke-dasharray:3 4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st{padding:20px 28px}
+.st b{display:block;font-size:46px;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}
+.st span:last-child{font-size:20px;color:var(--mut)}
+.plot{padding:20px 22px;min-height:0;display:flex;flex-direction:column}
+.plot svg{flex:1;min-height:0;width:100%;display:block}
+svg .grid{stroke:var(--line);stroke-width:1.5}
+svg .ax{font-family:var(--sans);font-size:17px;fill:var(--dim)}
+svg .vl{font-family:var(--sans);font-size:22px;font-weight:700;fill:var(--ink)}
+svg .kk2{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;fill:var(--tea)}
+svg .an{font-family:var(--sans);font-size:19px;font-weight:700;fill:var(--ink)}
+svg .an.rs{fill:var(--rst)}
+svg .an2{font-family:var(--sans);font-size:17px;fill:var(--mut)}
+.ln{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ln.tea{stroke:var(--tea)}.ln.gry{stroke:var(--gry)}.ln.blu{stroke:var(--blu)}.ln.rst{stroke:var(--rst)}
+.ln.thin{stroke-width:2.5;stroke-dasharray:none}
+.pt{fill:#fff;stroke-width:4}
+.pt.tea{stroke:var(--tea)}.pt.gry{stroke:var(--gry)}.pt.blu{stroke:var(--blu)}.pt.rst{stroke:var(--rst)}
+.area{fill:var(--tea);opacity:.08}
+.ref{stroke:var(--gry);stroke-width:1.5;stroke-dasharray:6 8}
+
+/* 1 title */
+.s-title{flex-direction:row;align-items:center;gap:60px;padding:0 120px}
+.s-title .tl{flex:1}
+.s-title h1{font-family:var(--serif);font-weight:600;font-size:170px;line-height:1;letter-spacing:-.02em;margin:24px 0 0}
+.s-title .sub{font-size:34px;margin-top:24px}
+.s-title .handle{display:inline-flex;align-items:center;gap:14px;margin-top:48px;padding:14px 24px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:28px;font-weight:600}
+.s-title .handle svg{width:30px;height:30px;fill:none;stroke:var(--tea);stroke-width:1.8}
+.s-title .handle .dt{fill:var(--tea);stroke:none}
+.s-title .tg{width:760px;margin:0;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.s-title .tg svg{width:100%;display:block}
+.s-title .tg figcaption{font-size:18px;color:var(--mut);margin-top:10px}
+.tline{fill:none;stroke:var(--tea);stroke-width:4;stroke-linejoin:round}
+.tarea{fill:var(--tea);opacity:.08}
+
+/* 2 disclaimer */
+.s-disc .bd{grid-template-rows:auto 1fr auto}
+.s-disc blockquote{margin:0;padding:6px 0 6px 34px;border-left:4px solid var(--tea);font-family:var(--serif);font-size:34px;line-height:1.42;color:var(--ink)}
+.s-disc .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-content:start;padding-top:8px}
+.s-disc .dgrid p{margin:0;font-size:23px;line-height:1.45;color:var(--mut)}
+.s-disc .dgrid b{color:var(--ink)}
+
+/* 3 scope */
+.s-scope .bd{grid-template-columns:1fr 1fr;align-items:start}
+.s-scope .col{padding:36px 40px}
+.s-scope .ch.no{color:var(--mut)}
+.s-scope ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:24px}
+.s-scope li{display:flex;gap:18px;align-items:flex-start;font-size:31px;line-height:1.3}
+.s-scope li .ic{width:38px;height:38px;margin-top:0}
+
+/* 4 market */
+.s-mkt .bd{grid-template-rows:auto 1fr}
+.s-mkt .row{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;min-height:0}
+.s-mkt .flow{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;gap:8px;align-content:center}
+.s-mkt .node{border:1px solid var(--line);border-radius:10px;padding:22px 18px;text-align:center;background:var(--bg)}
+.s-mkt .node.mid{background:var(--teabg);border-color:var(--tea2)}
+.s-mkt .node b{display:block;font-size:28px}
+.s-mkt .node span{display:block;font-size:19px;color:var(--mut);margin-top:8px;line-height:1.35}
+.s-mkt .arr{width:70px;fill:none;stroke:var(--tea);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.s-mkt .flow .note{grid-column:1/-1;font-size:23px;color:var(--mut);margin-top:26px;text-align:center}
+.s-mkt .idx p{font-size:23px;color:var(--mut);margin-bottom:18px}
+.s-mkt .ir{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.s-mkt .ir b{font-size:26px}
+.s-mkt .ir span{font-size:21px;color:var(--mut);text-align:right}
+
+/* 5 moves */
+.s-moves .bd{grid-template-rows:1fr auto}
+.s-moves .grid6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:20px}
+.s-moves .mv{display:flex;flex-direction:column;gap:8px}
+.s-moves .mv .ic{width:40px;height:40px;margin-bottom:6px}
+.s-moves .mv b{font-size:29px}
+.s-moves .mv span{font-size:21px;color:var(--mut);line-height:1.4}
+.s-moves .band{justify-content:center;gap:40px}
+.s-moves .band>div{display:flex;align-items:baseline;gap:16px}
+.s-moves .band .kk{color:var(--tea)}
+.s-moves .vs{width:1px;height:40px;background:var(--tea2)}
+
+/* 6 forty years */
+.s-forty .bd{grid-template-columns:1fr 360px}
+.s-forty .stats{grid-template-columns:1fr;align-content:start;gap:18px}
+.b6.up{fill:var(--tea)}.b6.dn{fill:var(--rst)}
+
+/* 7 stand */
+.s-stand .bd{grid-template-columns:1fr 440px}
+.s-stand .chartc{display:flex;flex-direction:column;padding:26px 32px 18px}
+.s-stand .legend{display:flex;gap:34px;font-size:21px;color:var(--mut)}
+.s-stand .legend span{display:flex;align-items:center;gap:10px}
+.s-stand .legend i{width:16px;height:16px;border-radius:3px;display:block}
+.s-stand i.debt{background:var(--rst)}
+.s-stand i.save{background:var(--tea)}
+.s-stand .bars{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:end;border-bottom:1.5px solid var(--line);margin-top:10px;padding-bottom:0}
+.s-stand .grp{position:relative}
+.s-stand .pair{display:flex;gap:10px;justify-content:center;align-items:flex-end}
+.s-stand .bc{display:flex;flex-direction:column;align-items:center;width:84px}
+.s-stand .bc span{font-size:22px;font-weight:700;margin-bottom:8px;white-space:nowrap}
+.s-stand .bc i{display:block;width:100%;border-radius:4px 4px 0 0}
+.s-stand .gl{position:absolute;left:0;right:0;bottom:-40px;text-align:center;font-size:19px;font-weight:600;color:var(--mut)}
+.s-stand .chartc::after{content:"";height:40px}
+.s-stand .call>b{font-size:46px}
+
+/* 8 inflation */
+.s-infl .bd{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+.s-infl .lcol .card{flex:1}
+.s-infl .pp{display:flex;flex-direction:column}
+.s-infl .hint{font-size:20px!important;color:var(--mut)!important}
+.s-infl .hint b{color:var(--ink)!important}
+.s-infl .ibars{flex:1;display:flex;align-items:flex-end;gap:16px;margin:12px 0}
+.s-infl .ib{flex:1;display:flex;flex-direction:column;align-items:center}
+.s-infl .ib span{font-size:24px;font-weight:800;margin-bottom:6px}
+.s-infl .ib i{display:block;width:100%;background:var(--tea);border-radius:4px 4px 0 0;opacity:.85}
+.s-infl .ib em{font-style:normal;font-size:17px;color:var(--mut);margin-top:8px;font-weight:600}
+.s-infl .moves{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.s-infl .moves .ch{grid-column:1/-1;margin-bottom:-6px}
+.s-infl .mvs{padding:16px 20px}
+.s-infl .mvs b{display:block;font-size:22px}
+.s-infl .mvs span{display:block;font-size:18px;color:var(--mut);margin-top:4px;line-height:1.35}
+
+/* 9 compound */
+.s-comp .bd{grid-template-columns:1fr 420px}
+
+/* 10 dca */
+.s-dca .bd{grid-template-columns:1fr 1fr}
+.s-dca .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s-dca .tl{padding:16px 24px}
+.s-dca .tl b{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.s-dca .tl.hi b{color:var(--tea)}
+.sb{fill:var(--teabg);stroke:var(--tea);stroke-width:2}
+
+/* 11 dca years */
+.s-dca2 .bd{grid-template-rows:auto 1fr}
+.s-dca2 .st{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px}
+.s-dca2 .st .kk{flex-basis:100%}
+.s-dca2 .st b{font-size:42px}
+.s-dca2 .st.hi b{color:var(--tea)}
+
+/* 12 diversification */
+.s-div .bd{grid-template-columns:1.15fr 1fr}
+.s-div .lcol .card{flex:1}
+.dots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.dots li{position:relative;padding-left:26px;font-size:25px;color:var(--mut);line-height:1.35}
+.dots li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--tea)}
+.dots b{color:var(--ink)}
+.s-div .yr{display:flex;flex-direction:column}
+.s-div .dv{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:6px}
+.s-div .dv .zero{position:absolute;left:0;right:0;top:110px;border-top:1.5px solid var(--gry)}
+.s-div .dv .c{display:flex;flex-direction:column;align-items:center}
+.s-div .dv .c:first-child{justify-content:flex-start;padding-top:30px}
+.s-div .dv .c:first-child i{margin-top:6px}
+.s-div .dv i{display:block;width:44%;border-radius:3px}
+.s-div .dv i.up{background:var(--tea)}
+.s-div .dv i.dn{background:var(--rst);margin-top:0}
+.s-div .dv .c:last-child{padding-top:80px}
+.s-div .dv .c:last-child em.t{height:30px}
+.s-div .dv em{font-style:normal;font-size:17px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.s-div .dv .v{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.s-div .dv .c:last-child .v{margin-top:8px}
+.s-div .dec{border-top:1px solid var(--line);padding-top:18px}
+.s-div .r2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.s-div .r2 b{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em}
+.s-div .r2 span{font-size:19px;color:var(--mut)}
+
+/* 13 allocation */
+.s-alloc .bd{grid-template-columns:1.15fr 1fr}
+.s-alloc .kd{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;flex:1;padding:20px 28px}
+.s-alloc .kd>b{font-size:32px;font-family:var(--serif)}
+.s-alloc .kd p{font-size:20px;color:var(--mut)}
+.s-alloc .kd p.t{font-size:25px;color:var(--ink);margin-bottom:4px}
+.s-alloc b.stk{color:var(--tea)}.s-alloc b.bnd{color:var(--blu)}.s-alloc b.csh{color:var(--mut)}
+.s-alloc .mixes{display:flex;flex-direction:column}
+.s-alloc .key{display:flex;gap:24px;font-size:19px;color:var(--mut)}
+.s-alloc .key span{display:flex;align-items:center;gap:8px}
+.s-alloc .key i{width:14px;height:14px;border-radius:3px}
+.s-alloc .key i.stk{background:var(--tea)}.s-alloc .key i.bnd{background:var(--blu)}.s-alloc .key i.csh{background:#c9d1d4}
+.s-alloc .dns{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;text-align:center}
+.s-alloc .dns svg{width:180px;height:180px}
+.s-alloc .dns b{display:block;font-size:24px;margin-top:8px}
+.s-alloc .dns span{display:block;font-size:17px;color:var(--mut);margin-top:4px}
+.seg{fill:none;stroke-width:26}
+.seg.stk{stroke:var(--tea)}.seg.bnd{stroke:var(--blu)}.seg.csh{stroke:#c9d1d4}
+.dc{font-family:var(--sans);font-size:30px;font-weight:800;fill:var(--ink)}
+
+/* 14 risk */
+.s-risk .bd{grid-template-columns:1.2fr 1fr}
+.s-risk .ask .q{font-size:40px;font-weight:600;line-height:1.25;margin:6px 0 0;color:var(--ink)}
+.s-risk .ask .q b{color:var(--ink)}
+.s-risk .opts{display:flex;gap:14px;margin-top:26px}
+.s-risk .opts span{font-size:24px;font-weight:600;padding:10px 26px;border:1.5px solid var(--line);border-radius:999px}
+.s-risk .opts span:last-child{border-color:var(--tea);color:var(--tea)}
+.s-risk .spec{padding:10px 4px}
+.s-risk .track{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--blu),var(--tea),var(--rst))}
+.s-risk .track i{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.s-risk .ends{display:flex;justify-content:space-between;margin-top:16px;font-size:18px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+
+/* 15 taxes */
+.s-tax .bd{grid-template-columns:1fr 1fr 1.25fr}
+.s-tax .tx{padding:26px 28px}
+.s-tax h3{font-family:var(--serif);font-weight:600;font-size:40px;margin:4px 0 0}
+.s-tax .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.s-tax .ex span{font-size:18px;padding:6px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.s-tax .pc{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.s-tax .pc li,.s-tax .rws span{position:relative;display:block;padding-left:28px;font-size:21px;line-height:1.3}
+.s-tax .pc li::before,.s-tax .rws span::before{position:absolute;left:2px;top:-.05em;font-weight:800;font-size:1.15em}
+.s-tax .p::before{content:"+";color:var(--tea)}
+.s-tax .c::before{content:"\2212";color:var(--rst)}
+.s-tax .c{color:var(--mut)}
+.s-tax .rws{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.s-tax .rws>div{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.s-tax .rws>div:last-child{border:0;padding-bottom:0}
+.s-tax .rws b{display:block;font-size:22px;margin-bottom:2px}
+
+/* 16 sequence setup */
+.s-seq .bd{grid-template-columns:1fr 420px}
+.s-seq .sp{flex:1;padding:20px 28px;display:flex;flex-direction:column}
+.s-seq .sp svg{flex:1;width:100%;margin-top:6px}
+.who{display:flex;gap:16px;align-items:center}
+.who .t{font-size:26px;font-weight:700;margin:0}
+.who span{font-size:19px;color:var(--mut)}
+.ta,.tb{width:46px;height:46px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff}
+.ta{background:var(--rst)}.tb{background:var(--tea)}
+.s-seq rect.up{fill:var(--tea)}.s-seq rect.dn{fill:var(--rst)}
+.s-seq .base{stroke:var(--gry);stroke-width:1.5}
+.s-seq .call>b{font-size:44px}
+
+/* 17 sequence result */
+.s-seq2 .bd{grid-template-columns:1fr 440px}
+.s-seq2 .call>b{font-size:40px;margin-top:10px}
+.s-seq2 .call .who .kk{display:inline}
+
+/* 18 plan */
+.s-plan .bd{grid-template-columns:1.3fr 1fr}
+.s-plan .quote{font-family:var(--serif);font-style:italic;font-size:38px;margin:0;color:var(--mut)}
+.s-plan .cks{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:8px}
+.s-plan .cks>div{display:flex;gap:14px;align-items:flex-start}
+.s-plan .cks b{display:block;font-size:24px}
+.s-plan .cks span{display:block;font-size:19px;color:var(--mut);margin-top:2px}
+.s-plan .contact{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px 44px;border-color:var(--tea);box-shadow:inset 6px 0 0 var(--tea)}
+.s-plan .contact .t{font-size:28px;color:var(--mut)}
+.s-plan .ci{display:flex;gap:20px;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
+.s-plan .ci .ic{width:46px;height:46px}
+.s-plan .ci b{display:block;font-size:44px;letter-spacing:-.01em;margin-top:2px}
+
+/* fill pass */
+.s-risk .bd{align-items:center}
+.s-risk .lcol{gap:44px}
+.s-risk .ask{padding:40px 44px}
+.s-risk .ask .q{font-size:52px}
+.s-risk .opts span{font-size:28px;padding:12px 32px}
+.s-risk .side .call{padding:30px 34px}
+.s-risk .side .call .t{font-size:34px}
+.s-risk .side .band{font-size:28px}
+.s-plan .lcol .card{flex:1;display:flex;flex-direction:column}
+.s-plan .cks{flex:1;align-content:space-evenly;gap:30px 36px}
+.s-plan .cks b{font-size:30px}
+.s-plan .cks span{font-size:22px}
+.s-plan .cks .ic{width:40px;height:40px}
+.s-plan .quote{font-size:44px}
+.s-tax h3{font-size:46px}
+.s-tax .ex span{font-size:20px}
+.s-tax .pc{gap:16px;margin-top:24px}
+.s-tax .pc li,.s-tax .rws span{font-size:24px}
+.s-tax .rws{gap:16px}
+.s-tax .rws b{font-size:25px}
+
+/* beauty layer: color depth on charts and accents */
+.b6.up,.s-seq rect.up{fill:url(#gTea)}
+.b6.dn,.s-seq rect.dn{fill:url(#gRst)}
+.area,.tarea{fill:url(#gArea);opacity:1}
+.ln.tea,.tline{stroke:url(#gLine);filter:drop-shadow(0 6px 10px rgba(14,124,122,.25))}
+.ln.rst{filter:drop-shadow(0 6px 10px rgba(192,87,62,.22))}
+.sb{fill:url(#gArea);stroke:var(--tea)}
+.s-stand i.save,.s-stand .bc i.save,.s-infl .ib i,.s-div .dv i.up{background:linear-gradient(180deg,#2fb3ae,#0b6f6d);box-shadow:0 14px 30px -14px rgba(14,124,122,.55)}
+.s-stand i.debt,.s-stand .bc i.debt,.s-div .dv i.dn{background:linear-gradient(180deg,#e08a72,#b9503a);box-shadow:0 14px 30px -14px rgba(192,87,62,.5)}
+.s-div .dv i.dn{background:linear-gradient(0deg,#e08a72,#b9503a)}
+.s-infl .ib i{opacity:1}
+.band{background:linear-gradient(100deg,rgba(14,124,122,.12),rgba(14,124,122,.04));border:1px solid rgba(14,124,122,.18);border-radius:16px}
+.kicker{display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--tea);border-radius:2px}
+.s-title .kicker::before{display:none}
+.ta,.tb{border-radius:12px;box-shadow:0 10px 20px -10px currentColor}
+.ta{background:linear-gradient(160deg,#e08a72,#b9503a);color:#fff}
+.tb{background:linear-gradient(160deg,#2fb3ae,#0b6f6d);color:#fff}
+.call>b,.st b,.tl b{font-variant-numeric:tabular-nums}
+.s-stand .call>b,.s-forty .st.hi b,.s-comp .call.hi>b,.s-dca .tl.hi b,.s-dca2 .st.hi b,.s-seq .call.hi>b{background:linear-gradient(180deg,#139c98,#0b5f5d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-mkt .node{background:rgba(255,255,255,.7);border-color:rgba(14,90,88,.12);border-radius:16px}
+.s-mkt .node.mid{background:linear-gradient(160deg,#e6f4f2,#cfe9e6);border-color:rgba(14,124,122,.35);box-shadow:0 18px 36px -20px rgba(14,124,122,.5)}
+.s-mkt .arr path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.s-moves .mv .ic,.s-plan .ci .ic{padding:8px;border-radius:12px;background:var(--teabg);box-sizing:content-box}
+.s-risk .track i{box-shadow:0 0 0 8px rgba(14,124,122,.12),0 8px 18px rgba(14,60,62,.25)}
+.active .s-risk .track i,.s-risk.active .track i{animation:knob 3s var(--ease) .9s both}
+@keyframes knob{0%{left:6%}45%{left:90%}100%{left:50%}}
+.s-tax .ex span,.s-alloc .key i{border-radius:999px}
+.s-tax .ex span{background:rgba(255,255,255,.7)}
+.seg{stroke-linecap:butt}
+.s-alloc .dns svg{filter:drop-shadow(0 14px 18px rgba(14,60,62,.16))}
+
+/* title */
+.s-title h1{font-size:200px;line-height:.95;letter-spacing:-.025em}
+.s-title h1 em{font-weight:400}
+.s-title .tg{border-radius:24px;padding:30px 30px 22px;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.6));border:1px solid #fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(14,90,88,.07),0 40px 80px -40px rgba(14,60,62,.45);position:relative}
+.s-title .tg .chip{position:absolute;padding:12px 18px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(14,90,88,.08),0 18px 36px -18px rgba(14,60,62,.45);font-size:15px;color:var(--mut)}
+.s-title .tg .chip b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.02em}
+.s-title .tg .chip.c1{left:-46px;top:64px}
+.s-title .tg .chip.c2{right:-34px;bottom:92px}
+.s-title .tg .chip.c2 b{color:var(--tea)}
+.float{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -10px}}
+.s-plan .contact{background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(214,236,233,.85));box-shadow:0 0 0 1.5px var(--tea),0 40px 80px -36px rgba(14,124,122,.55)}
+
+
+/* fill pass 2 */
+.s-disc blockquote{font-size:40px;line-height:1.38}
+.s-disc .dgrid{gap:28px 64px;padding-top:20px}
+.s-disc .dgrid p{font-size:27px}
+.s-scope .bd{align-items:stretch}
+.s-scope .col{display:flex;flex-direction:column}
+.s-scope ul{flex:1;justify-content:space-evenly;gap:30px}
+.s-scope li{font-size:36px}
+.s-scope li .ic{width:44px;height:44px}
+.s-mkt .lead{font-size:38px}
+.s-mkt .node{padding:34px 22px}
+.s-mkt .node b{font-size:34px}
+.s-mkt .node span{font-size:22px}
+.s-mkt .flow .note{font-size:26px;margin-top:40px}
+.s-mkt .idx{display:flex;flex-direction:column}
+.s-mkt .idx p{font-size:26px}
+.s-mkt .ir{flex:1;align-items:center}
+.s-mkt .ir b{font-size:32px}
+.s-mkt .ir span{font-size:23px}
+
+.s-disc .nophoto{font-size:27px;gap:18px}
+.s-disc .nophoto .ic{width:38px;height:38px}
+.s-mkt .ir b{font-size:28px}
+
+.s-disc blockquote{font-size:36px}
+.s-disc .dgrid{gap:18px 60px;padding-top:6px}
+.s-disc .dgrid p{font-size:24px}
+.s-mkt .ir{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px 0}
+.s-mkt .ir b{font-size:27px}
+.s-mkt .ir span{text-align:left;font-size:21px}
+.s-mkt .idx p{font-size:24px;margin-bottom:8px}
+
+/* interactive S&P chart */
+.s-forty .int{cursor:default}
+.s-forty .ctop{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.s-forty .ctop .ch{margin:0}
+.s-forty .zoom{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(14,90,88,.06);box-shadow:inset 0 0 0 1px rgba(14,90,88,.08)}
+.s-forty .zoom span{font-size:15px;font-weight:600;color:var(--mut);padding:0 10px 0 12px}
+.s-forty .zoom button{font:600 17px var(--sans);color:var(--mut);background:transparent;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease)}
+.s-forty .zoom button:hover{color:var(--ink);background:rgba(255,255,255,.8)}
+.s-forty .zoom button.on{color:#fff;background:linear-gradient(160deg,#2fb3ae,#0b6f6d);box-shadow:0 8px 18px -8px rgba(14,124,122,.7)}
+.s-forty .spwrap{position:relative;flex:1;min-height:0;margin-top:6px}
+.s-forty .spwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.s-forty svg .grid.zero{stroke:var(--gry)}
+.s-forty .b6{transition:opacity .25s ease}
+.s-forty .b6.dim{opacity:.32}
+.s-forty .guide{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 5;opacity:0;transition:opacity .2s}
+.s-forty .guide.on{opacity:.5}
+.s-forty .fade{opacity:0}
+.active .s-forty .fade,.s-forty.active .fade{animation:fadeIn .6s var(--ease) .7s both}
+@keyframes fadeIn{to{opacity:1}}
+#sptip{position:absolute;top:0;transform:translate(-50%,-6px);pointer-events:none;opacity:0;padding:10px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 16px 30px -14px rgba(14,60,62,.45);display:flex;gap:12px;align-items:baseline;white-space:nowrap;transition:opacity .2s,left .12s var(--ease)}
+#sptip.on{opacity:1}
+#sptip b{font-size:22px}
+#sptip span{font-size:22px;font-weight:800}
+.s-forty .st b.pop{animation:numPop .6s var(--ease)}
+@keyframes numPop{0%{opacity:.2;transform:translateY(8px)}100%{opacity:1;transform:none}}
+
+.s-mkt .idx .ttl{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1;margin:0 0 6px;color:var(--ink)}
+
+.s-mkt .ir b small{font-size:20px;font-weight:500;color:var(--mut)}
+
+.s-forty .stats{gap:14px}
+.s-forty .st{padding:14px 24px}
+.s-forty .st b{font-size:38px;margin:2px 0 0}
+.s-forty .st span:last-child{font-size:18px}
+
+#spavg{white-space:nowrap}
+
+/* up or down: titles only */
+.s-moves .bd{grid-template-rows:1fr auto}
+.s-moves .grid8{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:22px}
+.s-moves .grid8 .mv{justify-content:center;gap:14px;padding:30px 32px}
+.s-moves .grid8 .mv .ic{width:46px;height:46px}
+.s-moves .grid8 .mv b{font-size:34px;line-height:1.15;letter-spacing:-.01em}
+.s-moves .grid8 .mv span{font-size:24px;color:var(--tea);font-weight:600}
+
+/* anything and everything */
+.s-any{align-items:center;justify-content:center}
+.s-any .anyc{position:relative;z-index:2;text-align:center}
+.s-any .kicker{justify-content:center}
+.s-any .pre{font-family:var(--serif);font-style:italic;font-size:66px;color:var(--mut);margin:28px 0 0}
+.s-any h2.mega{font-family:var(--serif);font-weight:600;font-size:196px;line-height:.98;letter-spacing:-.025em;margin:4px 0 0}
+.s-any h2.mega em{color:var(--tea);text-shadow:0 18px 40px rgba(14,124,122,.22)}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.s-any .glow{position:absolute;left:50%;top:50%;width:1300px;height:760px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(47,179,174,.24),transparent);animation:breathe2 6s ease-in-out infinite}
+@keyframes breathe2{50%{opacity:.55;scale:1.08}}
+.s-any .cloud{position:absolute;inset:0}
+.s-any .chipx{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
+.s-any .chipx span{display:inline-block;padding:12px 24px;border-radius:999px;background:#fbfdfd;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 14px 30px -16px rgba(14,60,62,.4);font-size:23px;will-change:transform;font-weight:600;color:var(--mut);white-space:nowrap;animation:bob 7s ease-in-out infinite}
+.s-any .chipx span.k{background:linear-gradient(160deg,#2fb3ae,#0b6f6d);color:#fff;font-size:26px;box-shadow:0 16px 32px -14px rgba(14,124,122,.6)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+
+/* debt clocks: national debt as the hero, two below, then the comparison */
+.s-debt .bd{grid-template-rows:1fr auto}
+.s-debt .clocks{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr;gap:20px}
+.s-debt .clock{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 32px}
+.s-debt .clock:first-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:30px}
+.s-debt .clock:first-child>div{display:flex;flex-direction:column;gap:12px}
+.s-debt .cl{align-self:flex-start;font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(160deg,#d0705a,#a9452f);padding:8px 16px;border-radius:999px}
+.s-debt .tick{font-size:52px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--rst);padding:12px 20px;border-radius:14px;background:rgba(192,87,62,.06);box-shadow:inset 0 0 0 1.5px rgba(192,87,62,.25);white-space:nowrap;align-self:flex-start}
+.s-debt .clock:first-child .tick{font-size:84px;padding:14px 28px;align-self:center}
+.s-debt .cs{font-size:21px;color:var(--mut)}
+.s-debt .vsrow{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
+.s-debt .vsrow .card{padding:20px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.s-debt .vsrow .card .kk{font-size:17px}
+.s-debt .vsrow b{font-size:60px;font-weight:800;letter-spacing:-.03em}
+.s-debt .vsx{font-family:var(--serif);font-style:italic;font-size:54px;color:var(--tea)}
+
+.s-debt .clock.hh{gap:8px;padding:20px 30px}
+.s-debt .clock.hh .cs{margin-top:-2px}
+.s-debt .hhtot{display:flex;align-items:baseline;gap:14px;margin-top:6px;font-size:19px;color:var(--mut)}
+.s-debt .tick.tsm{font-size:24px;padding:4px 10px;border-radius:8px;box-shadow:none;background:rgba(192,87,62,.07)}
+.s-debt .parts{display:flex;flex-wrap:wrap;gap:8px}
+.s-debt .parts i{font-style:normal;font-size:17px;color:var(--mut);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(14,90,88,.12)}
+.s-debt .parts em{font-style:normal;font-weight:700;color:var(--ink)}
+
+.s-moves .bd{grid-template-rows:1fr}
+.s-debt .vsrow .vs2{display:block}
+.s-debt .vs2 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.s-debt .vs2 .two>div{display:flex;flex-direction:column;gap:2px}
+.s-debt .vs2 .two>div+div{border-left:1px solid var(--line);padding-left:28px}
+.s-debt .vs2 b{font-size:50px}
+
+/* debt slide fit pass */
+.s-debt .bd{grid-template-rows:auto auto;align-content:space-between}
+.s-debt .clocks{grid-template-rows:auto auto}
+.s-debt .clock{padding:20px 30px}
+.s-debt .clock:first-child{padding:26px 34px}
+.s-debt .clock:first-child .tick{font-size:76px}
+.s-debt .vsrow .card{padding:18px 30px}
+
+.s-infl .homes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.s-infl .homes>div{padding:12px 18px;border-radius:14px;background:rgba(14,124,122,.07);box-shadow:inset 0 0 0 1px rgba(14,124,122,.15)}
+.s-infl .homes span{display:block;font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.s-infl .homes b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--tea)}
+
+/* compound: Person A vs Person B */
+.s-comp .bd{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:24px}
+.s-comp .who{display:flex;flex-direction:column;align-items:stretch;padding:22px 28px 14px;min-height:0}
+.s-comp .who .top{display:flex;align-items:center;gap:26px}
+.s-comp .av{width:170px;height:178px;flex:none;overflow:visible}
+.s-comp .tag{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:6px 14px;border-radius:999px}
+.s-comp .ta2{background:linear-gradient(160deg,#2fb3ae,#0b6f6d)}
+.s-comp .tb2{background:linear-gradient(160deg,#a9b4b8,#7d8c91)}
+.s-comp .nm{font-size:26px;font-weight:600;margin:10px 0 0!important;color:var(--ink)}
+.s-comp .big{display:block;font-size:66px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--tea)}
+.s-comp .big.g{color:var(--mut)}
+.s-comp .pi{font-size:21px;color:var(--mut)}
+.s-comp .pi strong{color:var(--ink)}
+.s-comp .ch2{flex:1;min-height:0;position:relative;margin-top:6px}
+.s-comp .ch2 svg{position:absolute;inset:0;width:100%;height:100%}
+.s-comp .area.tea{fill:url(#gArea)}
+.s-comp .area.gry{fill:rgba(138,151,156,.16)}
+.s-comp .fxa{opacity:0}
+.active .s-comp .fxa,.s-comp.active .fxa{animation:fadeIn 1s var(--ease) 1.6s both}
+.s-comp .endpt{opacity:0}
+.s-comp.active .endpt{animation:fadeIn .5s var(--ease) 2.3s both}
+.s-comp .cost{grid-column:1/-1;display:block;text-align:center;font-size:28px}
+.s-comp .cost b{color:var(--tea)}
+/* avatar motion */
+.s-comp.active .av-a{animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.av-a .spark{stroke-dasharray:1;stroke-dashoffset:1}
+.s-comp.active .av-a .spark{animation:sparkDraw 3s ease-in-out .6s infinite}
+@keyframes sparkDraw{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.av-a .glint{opacity:0}
+.s-comp.active .av-a .glint{animation:glint 4s ease-in-out 1s infinite}
+@keyframes glint{0%,80%,100%{opacity:0}88%{opacity:1}}
+.av-b .head{transform-box:fill-box;transform-origin:50% 100%}
+.s-comp.active .av-b .head{animation:nod 4.5s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-12deg) translateY(3px)}}
+.av-b .zz text{opacity:0}
+.s-comp.active .av-b .zz text{animation:zz 3s ease-in-out infinite}
+.s-comp.active .av-b .zz text:nth-child(2){animation-delay:.5s}
+.s-comp.active .av-b .zz text:nth-child(3){animation-delay:1s}
+@keyframes zz{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.s-comp.active .av-b .tvglow{animation:tv 1.6s steps(2) infinite}
+@keyframes tv{50%{opacity:.32}}
+
+/* dca: choppy market */
+.s-dca .bd{grid-template-columns:.9fr 1.25fr}
+.ln.ink{stroke:#2c4a52;stroke-width:3.2;filter:drop-shadow(0 6px 8px rgba(22,38,43,.18))}
+.s-dca svg .vl{font-size:21px}
+.s-dca svg .vl.up{fill:var(--tea)}
+.s-dca svg .vl.dnf{fill:var(--rst)}
+.s-dca svg .vl.sm2{font-size:18px;fill:var(--ink)}
+
+.s-debt .tsm{font-size:24px;font-weight:800;color:var(--rst);padding:4px 10px;border-radius:8px;background:rgba(192,87,62,.07)}
+.s-debt .vs2 .all{display:block;margin-bottom:6px;color:var(--tea);letter-spacing:.06em;white-space:nowrap}
+.s-debt .vs2 .two{grid-template-columns:1fr auto 1fr;align-items:center}
+.s-debt .vs2 .two>div+div{border-left:0;padding-left:0}
+.s-debt .vs2 .mid{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--mut)}
+.s-debt .vs2 b.med{font-style:italic}
+
+.s-dca .lcol{gap:16px}
+.s-dca .math{display:grid;grid-template-columns:auto auto 30px auto auto 30px auto auto;align-items:baseline;column-gap:10px;row-gap:12px;padding:18px 24px}
+.s-dca .math .eq{display:contents;font-size:26px}
+.s-dca .math .eq .kk{font-size:12px;letter-spacing:.1em}
+.s-dca .math .eq b{font-size:28px;font-weight:800}
+.s-dca .math .eq i{font-style:normal;font-size:26px;color:var(--mut);text-align:center}
+
+/* interactive dca chart (same zoom pill as the S&P chart) */
+.s-dca2 .int{display:flex;flex-direction:column}
+.s-dca2 .ctop{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.s-dca2 .ctop .ch{margin:0}
+.s-dca2 .zoom{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(14,90,88,.06);box-shadow:inset 0 0 0 1px rgba(14,90,88,.08)}
+.s-dca2 .zoom span{font-size:15px;font-weight:600;color:var(--mut);padding:0 10px 0 12px}
+.s-dca2 .zoom button{font:600 17px var(--sans);color:var(--mut);background:transparent;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.s-dca2 .zoom button:hover{color:var(--ink);background:rgba(255,255,255,.8)}
+.s-dca2 .zoom button.on{color:#fff;background:linear-gradient(160deg,#2fb3ae,#0b6f6d);box-shadow:0 8px 18px -8px rgba(14,124,122,.7)}
+.s-dca2 .spwrap{position:relative;flex:1;min-height:0;margin-top:6px}
+.s-dca2 .spwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.s-dca2 svg .ax.sm{font-size:15px}
+.s-dca2 .guide{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 5;opacity:0;transition:opacity .2s}
+.s-dca2 .guide.on{opacity:.5}
+.s-dca2 .fade{opacity:0}
+.s-dca2.active .fade{animation:fadeIn .6s var(--ease) 1.2s both}
+#dctip{position:absolute;top:0;transform:translate(-50%,-6px);pointer-events:none;opacity:0;padding:10px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 16px 30px -14px rgba(14,60,62,.45);display:flex;gap:12px;align-items:baseline;white-space:nowrap;transition:opacity .2s,left .1s var(--ease)}
+#dctip.on{opacity:1}
+#dctip b{font-size:21px}
+#dctip span{font-size:22px;font-weight:800}
+#dctip em{font-style:normal;font-size:18px;color:var(--mut)}
+
+.s-div .r2 small{display:block;font-size:18px;color:var(--mut);margin-top:2px}
+
+/* stocks vs mutual funds */
+.s-funds .bd{grid-template-rows:auto 1fr;gap:22px}
+.s-funds .vsrow2{display:grid;grid-template-columns:1fr 110px 1fr;align-items:center;gap:0}
+.s-funds .side1,.s-funds .side2{display:flex;align-items:center;gap:26px;padding:22px 30px}
+.s-funds .side2{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(220,240,238,.85))}
+.s-funds svg.one,.s-funds svg.many{width:190px;height:156px;flex:none;overflow:visible}
+.s-funds .tag{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:6px 14px;border-radius:999px;background:linear-gradient(160deg,#5b7f9c,#3f5f78)}
+.s-funds .tag.t2{background:linear-gradient(160deg,#2fb3ae,#0b6f6d)}
+.s-funds .big{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.05;margin:12px 0 4px!important;color:var(--ink)}
+.s-funds .sm{font-size:21px!important;color:var(--mut)!important}
+.s-funds .vsb{justify-self:center;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#e08a72,#b9503a);color:#fff;font-weight:900;font-size:32px;letter-spacing:.02em;box-shadow:0 18px 34px -14px rgba(192,87,62,.65),0 0 0 8px rgba(255,255,255,.7);z-index:2}
+.s-funds.active .vsb span{display:inline-block;animation:vsPop 2.4s var(--ease) 1s infinite}
+@keyframes vsPop{0%,70%,100%{transform:scale(1) rotate(0)}80%{transform:scale(1.22) rotate(-8deg)}90%{transform:scale(.95) rotate(4deg)}}
+/* one building */
+.one .bld{fill:#e6edf2;stroke:#5b7f9c;stroke-width:3}
+.one .win rect{fill:#5b7f9c;opacity:.35}
+.s-funds.active .one .win rect{animation:winOn 3s ease-in-out infinite}
+.s-funds.active .one .win rect:nth-child(3n+1){animation-delay:.4s}
+.s-funds.active .one .win rect:nth-child(4n){animation-delay:1.1s}
+@keyframes winOn{50%{opacity:.9;fill:#ffc25c}}
+.one .door{fill:#5b7f9c}
+.one .flag{fill:#c0573e;stroke:#16262b;stroke-width:2.5;stroke-linejoin:round}
+.one .gnd{stroke:#9aa7ab;stroke-width:3;stroke-linecap:round}
+.s-funds.active svg.one{animation:bob1 4s ease-in-out infinite}
+@keyframes bob1{50%{transform:translateY(-5px)}}
+/* basket of many */
+.many .tiles rect{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.many .tiles .t0{fill:#2fb3ae}.many .tiles .t1{fill:#5b7f9c}.many .tiles .t2{fill:#ffc25c}
+.s-funds.active .many .tiles rect{animation:drop .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.6s + var(--i)*55ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.6)}to{opacity:1;transform:none}}
+.many .bsk{fill:#c99a62;stroke:#8a6238;stroke-width:3;stroke-linejoin:round}
+.many .rim{stroke:#8a6238;stroke-width:6;stroke-linecap:round}
+.many .hdl{fill:none;stroke:#8a6238;stroke-width:6;stroke-linecap:round}
+/* comparison table */
+.s-funds .cmp{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 30px}
+.s-funds .ch3,.s-funds .cr{display:grid;grid-template-columns:230px 1fr 1fr;gap:24px;align-items:center}
+.s-funds .ch3 span{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.s-funds .ch3 .a{color:#3f5f78}.s-funds .ch3 .b{color:var(--tea)}
+.s-funds .cr{padding:11px 0;border-top:1px solid var(--line)}
+.s-funds .cr .cl{font-size:20px;font-weight:700;color:var(--mut);background:none;padding:0;text-transform:none;letter-spacing:0}
+.s-funds .cr .a,.s-funds .cr .b{font-size:23px;color:var(--ink)}
+.s-funds .cr .b{font-weight:600}
+
+/* risk: two equal cards */
+.s-risk .hd h2{font-size:68px}
+.s-risk .bd{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:stretch;gap:28px 32px}
+.s-risk .ask,.s-risk .abil{padding:40px 44px;display:flex;flex-direction:column;justify-content:center}
+.s-risk .abil .q{font-size:46px;font-weight:600;line-height:1.2;margin:6px 0 0;color:var(--ink)}
+.s-risk .abil .q b{color:var(--tea)}
+.s-risk .ask .q{font-size:46px}
+.s-risk .qs{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.s-risk .qs li{position:relative;padding-left:30px;font-size:26px;color:var(--mut);line-height:1.3}
+.s-risk .qs li::before{content:"";position:absolute;left:4px;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--tea)}
+.s-risk .spec{align-self:center}
+.s-risk .band.sm{align-self:center;font-size:26px}
+.s-funds .cr{padding:16px 0}
+.s-funds .cr .a,.s-funds .cr .b{font-size:27px}
+.s-funds .cr .cl{font-size:22px}
+
+/* round 7: storms bands */
+.s-dca2 .band{fill:rgba(192,87,62,.08);stroke:none}
+.s-dca2 svg .an{font-size:18px;fill:var(--rst)}
+
+/* debt: credit card under the per-household box, retirement on one line */
+.s-debt .bd{grid-template-rows:1fr auto}
+.s-debt .clocks{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"nat nat" "hh nc" "hh cc"}
+.s-debt .clock:first-child{grid-area:nat}
+.s-debt .clock.hh{grid-area:hh}
+.s-debt .clock.nc{grid-area:nc}
+.s-debt .clock.cc{grid-area:cc;flex-direction:row;align-items:center;justify-content:space-between;padding:16px 30px}
+.s-debt .ccv{font-size:44px;font-weight:800;color:var(--rst);letter-spacing:-.02em;padding:8px 18px;border-radius:12px;background:rgba(192,87,62,.06);box-shadow:inset 0 0 0 1.5px rgba(192,87,62,.25)}
+.s-debt .ret1{display:flex;align-items:center;gap:22px;padding:18px 32px;white-space:nowrap}
+.s-debt .ret1 .all{font-size:15px;color:var(--tea);margin-right:auto;line-height:1.4}
+.s-debt .ret1 .all em{font-style:normal;color:var(--mut);letter-spacing:.04em}
+.s-debt .ret1 b{font-size:52px;font-weight:800;letter-spacing:-.03em}
+.s-debt .ret1 b.med{font-style:italic}
+.s-debt .ret1 .mid{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--mut)}
+
+/* time in the market */
+.s-time .hd h2{font-size:66px}
+.s-time .bd{grid-template-columns:560px 1fr}
+.s-time .lcol{gap:14px}
+.s-time .why{padding:16px 24px;display:flex;flex-direction:column;gap:4px}
+.s-time .why b{font-size:24px}
+.s-time .why span{font-size:19px;color:var(--mut);line-height:1.35}
+.s-time .stay{padding:16px 24px;margin-top:auto}
+.s-time .stay b{display:block;font-size:42px;font-weight:800;letter-spacing:-.02em;color:var(--tea);margin:2px 0}
+.s-time .stay span:last-child{font-size:18px;color:var(--mut)}
+.s-time .int{display:flex;flex-direction:column}
+.s-time .ctop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.s-time .ctop .ch{margin:0}
+.s-time .zoom{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(14,90,88,.06);box-shadow:inset 0 0 0 1px rgba(14,90,88,.08)}
+.s-time .zoom span{font-size:15px;font-weight:600;color:var(--mut);padding:0 10px 0 12px}
+.s-time .zoom button{font:600 17px var(--sans);color:var(--mut);background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.s-time .zoom button:hover{color:var(--ink);background:rgba(255,255,255,.8)}
+.s-time .zoom button.on{color:#fff;background:linear-gradient(160deg,#2fb3ae,#0b6f6d);box-shadow:0 8px 18px -8px rgba(14,124,122,.7)}
+.s-time .readout{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.s-time .readout b{display:block;font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--tea);transition:color .3s}
+.s-time .readout.bad>div:first-child b{color:var(--rst)}
+.s-time .readout .lost{text-align:right;opacity:0;transition:opacity .3s}
+.s-time .readout.bad .lost{opacity:1}
+.s-time .readout .lost b{font-size:40px;color:var(--rst)}
+.s-time .spwrap{position:relative;flex:1;min-height:0;margin-top:4px}
+.s-time .spwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.s-time .guide{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 5;opacity:0;transition:opacity .2s}
+.s-time .guide.on{opacity:.5}
+.s-time .ln{stroke-width:2.6}
+.s-time .missed{fill:#fff;stroke:var(--rst);stroke-width:3;opacity:0;animation:fadeIn .4s var(--ease) both;animation-delay:calc(.4s + var(--n)*40ms)}
+#tmtip{position:absolute;top:0;transform:translate(-50%,-6px);pointer-events:none;opacity:0;padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 16px 30px -14px rgba(14,60,62,.45);display:flex;gap:10px;align-items:baseline;white-space:nowrap;transition:opacity .2s,left .08s}
+#tmtip.on{opacity:1}
+#tmtip b{font-size:19px}
+#tmtip span{font-size:19px;font-weight:800}
+#tmtip em{font-style:normal;font-size:17px;color:var(--mut)}
+#tmtip i{font-style:normal;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--rst);padding:2px 8px;border-radius:999px}
+
+/* elevators: one cable vs many */
+.s-funds svg.elev{width:170px;height:196px;flex:none;overflow:visible}
+.elev .shaft{fill:rgba(14,60,62,.05);stroke:rgba(14,60,62,.14);stroke-width:2}
+.elev .beam{fill:#3f5f78}
+.elev .pulley{fill:#fff;stroke:#3f5f78;stroke-width:3}
+.elev .pulley.sm{stroke-width:2}
+.elev .cable{stroke:#5f6f75;stroke-width:2.4}
+.elev .cable.solo{stroke-width:3.2}
+.elev .box{stroke-width:3}
+.elev.one .box{fill:#e6edf2;stroke:#3f5f78}
+.elev.many .box{fill:#dff1ef;stroke:#0e7c7a}
+.elev .door{stroke:rgba(14,60,62,.25);stroke-width:2}
+.elev .lamp{fill:#ffc25c}
+.elev .lbl{font-family:var(--sans);font-weight:800;font-size:22px;fill:#16262b}
+.elev.one .lbl{font-size:30px}
+.elev .car{transform-box:view-box}
+/* one stock: jerky ride, the cable strains red on each drop */
+.s-funds.active .elev .c1{animation:ride1 4.2s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes ride1{0%{transform:translateY(0)}14%{transform:translateY(-26px)}20%{transform:translateY(22px)}24%{transform:translateY(14px)}40%{transform:translateY(-12px)}55%{transform:translateY(-34px)}62%{transform:translateY(30px)}66%{transform:translateY(20px)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.s-funds.active .elev .solo{animation:strain 4.2s linear infinite}
+@keyframes strain{0%,17%,26%,59%,70%,100%{stroke:#5f6f75}20%,62%{stroke:#c0573e;stroke-width:4.5}}
+.s-funds.active .elev.one .lamp{animation:blink 4.2s steps(1) infinite}
+@keyframes blink{0%,18%,28%,60%,70%,100%{fill:#ffc25c}19%,61%{fill:#c0573e}}
+/* mutual fund: calm float, one cable snaps and swings away, the car barely dips */
+.s-funds.active .elev .c2{animation:ride2 5s ease-in-out infinite}
+@keyframes ride2{0%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}46%{transform:translateY(3px)}50%{transform:translateY(2px)}75%{transform:translateY(-4px)}}
+.elev .snap{transform-box:fill-box;transform-origin:50% 100%}
+.s-funds.active .elev .snap{animation:snap 5s ease-in infinite}
+@keyframes snap{0%,40%{opacity:1;transform:none;stroke:#5f6f75}44%{stroke:#c0573e}52%{opacity:.9;transform:translate(10px,-40px) rotate(14deg);stroke:#c0573e}62%{opacity:0;transform:translate(16px,-70px) rotate(20deg)}86%{opacity:0;transform:none}96%,100%{opacity:1;transform:none;stroke:#5f6f75}}
+.s-funds.active .elev.many .cable:not(.snap){animation:hum 5s ease-in-out infinite}
+@keyframes hum{44%,52%{stroke:#0e7c7a}}
+
+.s-funds .bd{grid-template-rows:1fr auto}
+.s-funds .side1,.s-funds .side2{height:100%;padding:24px 34px}
+.s-funds svg.elev{width:250px;height:288px}
+.s-funds .big{font-size:52px}
+.s-funds .sm{font-size:24px!important;line-height:1.35}
+.s-funds .cmp{padding:16px 32px}
+
+/* time in the market v2 */
+.s-time .stay b.mb{font-size:36px}
+.s-time .stay b.mb span{font-size:inherit!important;color:inherit}
+.s-time .stay b.mb .dn{color:var(--rst)}
+.s-time .zoom.who button{padding:9px 16px}
+.s-time .readout2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px;align-items:start}
+.s-time .readout2 b{display:block;font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--tea);transition:opacity .3s}
+.s-time .readout2 .rb b{color:var(--rst)}
+.s-time .readout2 .rb em{display:block;font-style:normal;font-size:17px;color:var(--mut);margin-top:4px;line-height:1.35}
+.s-time .readout2 .rb{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s var(--ease)}
+.s-time .readout2 .rb.show{opacity:1;transform:none}
+.s-time .readout2 .ra.dim{opacity:.35}
+.s-time .cash{fill:rgba(192,87,62,.1)}
+.s-time.active .fade{animation:fadeIn .6s var(--ease) .4s both}
+#tltip{position:absolute;top:0;transform:translate(-50%,-6px);pointer-events:none;opacity:0;padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 16px 30px -14px rgba(14,60,62,.45);display:flex;gap:10px;align-items:baseline;white-space:nowrap;transition:opacity .2s,left .08s}
+#tltip.on{opacity:1}
+#tltip b{font-size:19px}
+#tltip span{font-size:19px;font-weight:800}
+#tltip em{font-style:normal;font-size:17px;color:var(--tea);font-weight:600}
+#tltip em.dn{color:var(--rst)}
+#tltip i{font-style:normal;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--rst);padding:2px 8px;border-radius:999px}
+
+.s-time .lcol{gap:12px}
+.s-time .why{padding:13px 22px}
+.s-time .why b{font-size:22px}
+.s-time .why span{font-size:18px}
+.s-time .stay{padding:12px 22px;margin-top:0}
+.s-time .stay+.stay{margin-top:0}
+.s-time .lcol .stay:first-of-type{margin-top:auto}
+.s-time .stay b.mb{font-size:32px}
+
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:transparent;z-index:5}
+#bar i{display:block;height:100%;background:var(--tea);width:0;transition:width .4s var(--ease)}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;width:1920px;height:1080px;page-break-after:always;break-after:page}
+  .slide{transform:none!important;filter:none!important;transition:none!important}
+  #bg,#grain{position:absolute;height:100%}
+  .fx,.gr,.grd,.split .lt{opacity:1;transform:none;filter:none;animation:none!important}
+  .draw{stroke-dashoffset:0;animation:none!important}
+  #bar{display:none}
+}
+
+.s-time .ask{padding:22px 26px;margin-top:auto;background:linear-gradient(160deg,rgba(47,179,174,.10),rgba(255,255,255,.85));box-shadow:inset 0 0 0 1.5px rgba(20,163,160,.35),0 18px 40px -24px rgba(14,90,88,.35)}
+.s-time .ask p{margin:6px 0 0;font-family:var(--serif,'Source Serif 4',serif);font-size:27px;line-height:1.32;color:var(--ink)}
+.s-time .ask p b{font-weight:600;color:var(--tea)}
+.s-time .ask p .dn{font-weight:600}
+
+body{font-family:var(--sans)}
+.notes{display:none}
+#np{position:fixed;left:24px;right:24px;bottom:18px;z-index:9;max-height:34vh;overflow:auto;padding:18px 22px;border-radius:14px;background:rgba(18,32,36,.92);color:#e9f1f0;font:16px/1.5 var(--sans);display:none}
+#np.on{display:block}
+#np b{color:#7fd6cf;display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.ask{display:flex;align-items:center;gap:16px;align-self:end;justify-self:start;padding:14px 24px 14px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(14,60,62,.4);font-size:24px;color:var(--ink)}
+.ask .ic{width:30px;height:30px}
+.ask b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--tea);margin-right:14px}
+.ic.ok{stroke:var(--tea)}.ic.no{stroke:var(--rst)}
+.ch.ok{color:var(--tea)}.ch.no{color:var(--rst)}
+.card ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:18px}
+.card li{display:flex;align-items:center;gap:16px;font-size:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px 20px}
+.ib .ic{width:64px;height:64px;stroke-width:1.5}
+.ib b{font-size:28px;font-weight:600}
+
+.slide>.bd{grid-template-rows:1fr auto;gap:24px}
+.mid{display:flex;flex-direction:column;justify-content:center;gap:30px;min-height:0}
+.mid>*{flex:none}
+.s-disc .bd{align-content:center;grid-template-rows:auto}
+.s-ss .mid,.s-inf .mid{justify-content:stretch}
+.s-ss .bars3,.s-inf .infw,.s-ice .iceg{flex:1;min-height:0;height:auto}
+.infw .bars5{height:100%}
+/* title */
+.s-title h1{font-size:132px;line-height:1;margin-top:20px}
+.s-title h1 em{display:block}
+.s-title .handle{gap:16px;font-weight:500}
+.s-title .handle .ic{width:30px;height:30px}
+.s-title .tp{width:600px;display:grid;gap:22px}
+.trow{display:flex;align-items:center;gap:26px;padding:28px 32px}
+.trow .ic{width:58px;height:58px;stroke-width:1.5;padding:12px;border-radius:16px;background:var(--teabg);box-sizing:content-box}
+.trow b{display:block;font-family:var(--serif);font-size:40px;font-weight:600}
+.trow span{font-size:24px;color:var(--mut)}
+
+/* disclaimer */
+.s-disc .bd{grid-template-rows:1fr}
+.s-disc .dgrid{gap:40px 70px}
+.s-disc .dgrid p{font-size:32px;line-height:1.45}
+
+/* 1 big picture */
+.tline{padding:64px 80px 70px}
+.trk{position:relative;height:12px;border-radius:12px;background:var(--line)}
+.trk .fill{position:absolute;inset:0;border-radius:12px;background:linear-gradient(90deg,#5fc7c1,var(--tea));transform-origin:0 50%;transform:scaleX(0)}
+.active .trk .fill{transition:transform 1.8s var(--ease) .4s;transform:scaleX(1)}
+.mk{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.mk::before{content:"";width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--tea);box-sizing:border-box}
+.mk b{position:absolute;bottom:42px;font-family:var(--serif);font-size:52px;font-weight:600;color:var(--ink)}
+.mk em{position:absolute;top:42px;font-style:normal;font-size:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tea);white-space:nowrap}
+.meet{display:flex;align-items:center;gap:14px;font-size:26px;color:var(--mut)}
+.meet b{color:var(--ink)}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--tea);color:#fff;font-weight:700;font-size:24px;flex:none}
+.av.p{background:#5b9c97;margin-left:-26px;border:3px solid #f4f6f6;margin-right:8px}
+
+/* video */
+.s-vid .bd{grid-template-columns:1.55fr 1fr;align-items:center;gap:48px}
+.vcard{position:relative;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:#123;box-shadow:0 0 0 1px rgba(14,90,88,.1),0 40px 80px -40px rgba(14,60,62,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.vcard:hover{transform:translateY(-6px)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .play{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.45)}
+.vcard .play::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+.vcard .play svg{width:66px;height:66px;fill:var(--tea);margin-left:8px}
+.vcard .vtag{position:absolute;left:24px;bottom:22px;padding:10px 18px;border-radius:999px;background:rgba(10,30,32,.7);color:#fff;font-size:20px;font-weight:600}
+.vside{display:grid;gap:24px}
+.vside .band{font-size:28px}
+.vside .band .ic{width:34px;height:34px}
+
+/* 2 window */
+.win{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.win .m{display:flex;flex-direction:column;align-items:center;gap:16px;padding:44px 10px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid #fff;box-shadow:0 0 0 1px rgba(14,90,88,.07);font-size:25px;font-weight:600;color:var(--mut);text-align:center}
+.win .m .ic{width:48px;height:48px}
+.win .m.hb{background:var(--tea);color:#fff;box-shadow:0 30px 50px -25px rgba(14,124,122,.8);transform:scale(1.06)}
+.win .m.hb.fx{transform:translateY(26px) scale(1.06)}
+.active .win .m.hb.fx{transform:scale(1.06)}
+.cake{font-family:var(--serif);font-size:48px;line-height:48px;font-weight:600}
+.brace{display:flex;align-items:center;gap:20px;font-size:24px;font-weight:600;color:var(--tea);letter-spacing:.06em;text-transform:uppercase}
+.brace i{flex:1;height:3px;background:linear-gradient(90deg,transparent,var(--tea2))}
+.brace i:last-child{background:linear-gradient(90deg,var(--tea2),transparent)}
+
+/* 3 still working */
+.flow{display:grid;grid-template-columns:330px 90px 1fr;align-items:center;gap:20px}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 24px}
+.who .ic{width:70px;height:70px;stroke-width:1.5}
+.who b{font-family:var(--serif);font-size:44px}
+.who span{font-size:22px;color:var(--mut)}
+.arr{height:4px;background:var(--tea2);position:relative;border-radius:4px}
+.arr::after{content:"";position:absolute;right:-4px;top:-10px;border:12px solid transparent;border-left:18px solid var(--tea2)}
+.opts{display:grid;gap:20px}
+.opts .card{display:flex;align-items:center;gap:30px;padding:36px 40px}
+.opts b{display:block;font-size:38px}
+.opts span{font-size:27px;color:var(--mut)}
+.lt2{width:74px;height:74px;flex:none;border-radius:18px;display:grid;place-items:center;background:var(--tea);color:#fff;font-family:var(--serif);font-size:44px;font-weight:600}
+.lt2.b{background:#fff;color:var(--tea);border:3px solid var(--tea)}
+
+/* 4 parts */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pt4{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:40px 34px 46px}
+.pt4 .big{font-family:var(--serif);font-size:120px;line-height:.9;font-weight:600;color:var(--tea)}
+.pt4 .ic{width:48px;height:48px}
+.pt4 b{font-size:34px}
+.pt4 span{font-size:26px;color:var(--mut);line-height:1.35}
+
+/* 5 two ways */
+.ways{display:grid;grid-template-columns:1fr 90px 1fr;align-items:stretch}
+.way{display:flex;flex-direction:column;gap:12px;padding:44px}
+.way .ch{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+.sub2{font-size:22px;color:var(--mut)}
+.stack{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.blk{padding:16px 22px;border-radius:14px;background:var(--tea);color:#fff;font-size:28px;font-weight:700}
+.blk em{display:block;font-style:normal;font-size:16px;font-weight:500;opacity:.85}
+.blk.lt{background:var(--teabg);color:var(--tea)}
+.blk.all{width:100%;text-align:center}
+.plus{font-size:34px;color:var(--dim);font-weight:300}
+.way p{font-size:28px;color:var(--mut);margin-top:auto}
+.or{align-self:center;justify-self:center;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--tea);box-shadow:0 0 0 1px var(--line)}
+
+/* 6 iceberg */
+.iceg{display:grid;grid-template-columns:860px 1fr;gap:56px;align-items:center;min-height:0}
+.berg{width:100%;height:100%;max-height:560px}
+.berg .sea{fill:url(#gSea)}
+.berg .tip{fill:#fff;stroke:#c8dcdc;stroke-width:2}
+.berg .under{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.8);stroke-width:2}
+.berg .wl{stroke:#fff;stroke-width:3;stroke-dasharray:10 8}
+.berg .tt{font:700 34px var(--sans);fill:var(--ink)}
+.berg .ut{font:600 30px var(--sans);fill:#0b4f4e}
+.iside{display:grid;gap:24px}
+.iside .lead{font-family:var(--serif);font-size:44px;line-height:1.2}
+
+/* 7 adl */
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.row5 .ib{padding:54px 16px}
+.row5 .ib .ic{width:80px;height:80px}
+.row5 .ib b{font-size:30px}
+.wh{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wh .lab{font-size:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:10px}
+.wh .pl{display:flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--teabg);font-size:27px;font-weight:600;color:#0b5f5d}
+.wh .pl .ic{width:32px;height:32px}
+
+/* 8 limited */
+.s-lim .card{padding:44px 46px}
+.s-lim .card li{font-size:31px}
+.no2{background:linear-gradient(180deg,rgba(255,250,248,.9),rgba(255,255,255,.66))}
+
+/* 9 seven in ten */
+.seven{display:grid;grid-template-columns:1fr 560px;align-items:center;gap:70px}
+.ppl{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}
+.ppl i svg{width:100%;height:160px;fill:#cfd8da}
+.ppl i.on svg{fill:var(--tea);transition:fill .5s ease calc(.6s + var(--k)*.12s)}
+.slide:not(.active) .ppl i.on svg{fill:#cfd8da}
+.seven .st b{display:block;font-family:var(--serif);font-size:170px;line-height:1;font-weight:600;color:var(--tea)}
+.seven .st span{display:block;font-size:34px;line-height:1.35;color:var(--ink);margin-top:16px}
+
+/* 10 prepare */
+.pc{padding:44px 40px}
+.pc .ic{width:62px;height:62px;stroke-width:1.5;margin-bottom:14px}
+.pc .ch{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.pc ul{gap:12px}
+.pc li{font-size:29px;color:var(--mut)}
+.pc li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tea2);flex:none}
+
+/* 11 income */
+.incw{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center}
+.tower{display:grid;gap:12px}
+.lay{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:26px 34px;border-radius:16px;color:#fff}
+.lay b{font-size:31px}
+.lay span{font-size:22px;opacity:.9}
+.lay.t1{background:#0b6f6d}.lay.t2{background:#1a8c88}.lay.t3{background:#3aa6a2}.lay.t4{background:#7cc6c1}
+.goal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:44px 30px;border-radius:24px;border:3px dashed var(--tea2);background:rgba(255,255,255,.6)}
+.goal .ic{width:80px;height:80px;stroke-width:1.4}
+.goal b{font-family:var(--serif);font-size:40px}
+.goal span{font-size:24px;color:var(--mut)}
+
+/* bars (12, 13) */
+.bars3,.bars5{display:flex;align-items:flex-end;justify-content:center;gap:60px;height:100%;min-height:0;padding-top:10px}
+.bc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:250px}
+.bc .st b{font-family:var(--serif);font-size:52px;font-weight:600;color:var(--ink)}
+.bc .bar{width:100%;height:calc(var(--h)*.62);min-height:20px;border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,#2fb3ae,#0b6f6d);margin-top:12px;transform-origin:50% 100%;transform:scaleY(0)}
+.active .bc .bar{transition:transform 1.2s var(--ease) calc(var(--d,0s) + .2s);transform:scaleY(1)}
+.bc.lo .bar{background:linear-gradient(180deg,#e7a08c,#c0573e)}
+.bc.md .bar{background:linear-gradient(180deg,#9fb6c9,#5b7f9c)}
+.bc .age{font-size:28px;font-weight:700;margin-top:16px}
+.bc .tag{margin-top:8px;padding:6px 16px;border-radius:999px;background:var(--teabg);color:var(--tea);font-size:21px;font-weight:600}
+.bc.lo .tag{background:#f8e6e1;color:var(--rst)}
+.bc.md .tag{background:#e6edf3;color:var(--blu)}
+.infw{display:grid;grid-template-columns:1fr 460px;gap:50px;align-items:stretch;min-height:0}
+.bars5{gap:26px;justify-content:space-between}
+.bars5 .bc{width:auto;flex:1}
+.bars5 .bc .st b{font-size:38px}
+.bars5 .bc .bar{height:calc(var(--h)*.66)}
+.infw .iside{align-content:center}
+.call{text-align:center;padding:40px 30px}
+.call b{display:block;font-family:var(--serif);font-size:120px;line-height:1;font-weight:600;color:var(--rst)}
+.call span{display:block;font-size:26px;color:var(--mut);margin-top:12px}
+
+/* 14 path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start;position:relative}
+.path::before{content:"";position:absolute;left:12%;right:12%;top:30px;height:4px;background:linear-gradient(90deg,var(--tea2),var(--tea));border-radius:4px}
+.stp{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.stp .n{width:64px;height:64px;border-radius:50%;background:var(--tea);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:32px;font-weight:600;box-shadow:0 0 0 8px #eef3f3}
+.stp .card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:40px 22px;width:100%}
+.stp .card .ic{width:54px;height:54px;stroke-width:1.5}
+.stp b{font-size:30px}
+.stp span{font-size:25px;color:var(--mut)}
+
+/* 15 pillars */
+.temple{width:1300px;align-self:center;display:grid;gap:0}
+.roof{position:relative;height:130px;display:grid;place-items:center;padding-top:30px;color:#fff;font-family:var(--serif);font-size:44px;font-weight:600;background:linear-gradient(180deg,#14918d,#0b6f6d);clip-path:polygon(50% 0,100% 72%,100% 100%,0 100%,0 72%)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;padding:0 70px}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 16px;text-align:center;background:linear-gradient(90deg,#dfeaea,#fff 45%,#d9e6e6);border-left:1px solid #c9d9d9;border-right:1px solid #c9d9d9;box-shadow:0 20px 40px -30px rgba(14,60,62,.5)}
+.col .ic{width:60px;height:60px;stroke-width:1.5}
+.col b{font-family:var(--serif);font-size:40px}
+.col span{font-size:24px;color:var(--mut)}
+.base{height:34px;background:linear-gradient(180deg,#cfdcdc,#b9caca);border-radius:6px}
+
+/* closing */
+.s-end .bd{grid-template-columns:1fr 620px;gap:48px;align-items:center}
+.s-end .lcol{display:grid;gap:32px}
+.s-end .quote{margin:0;font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.2;color:var(--ink)}
+.three.sm .ib{padding:24px 14px}
+.three.sm .ib .ic{width:48px;height:48px}
+.contact{padding:40px}
+.contact .t{font-size:28px;margin:10px 0 26px}
+.contact .ci{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.contact .ci .ic{width:40px;height:40px}
+.contact .ci b{display:block;font-size:32px}
+</style></head>
+<body><div id="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div id="grain"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa6a2"/><stop offset="1" stop-color="#0b5f5d"/></linearGradient>
+</defs></svg>
+<div id="stage">
+<section class="slide s-title">
+  <div class="tl">
+    <div class="kicker fx">Educational workshop</div>
+    <h1 class="split">Living Longer, <em>Planning Smarter</em></h1>
+    <p class="sub fx" style="--d:.2s">Medicare, long-term care and retirement income, made simple.</p>
+    <div class="handle fx" style="--d:.3s"><svg class="ic " viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/></svg><span><b>Sharon Rockhead</b> · Medicare Specialist</span></div>
+  </div>
+  <div class="tp"><div class="card trow fx" style="--d:0.35s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><div><b>Health</b><span>Medicare</span></div></div><div class="card trow fx" style="--d:0.47s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Protection</b><span>Long-term care</span></div></div><div class="card trow fx" style="--d:0.59s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><div><b>Income</b><span>Money that lasts</span></div></div></div>
+  <aside class="notes">Welcome. Tonight we cover three connected areas: Medicare decisions, planning for possible long-term care, and making retirement income last. This is an educational conversation, not a plan-specific recommendation. We will follow James and Patricia, a fictional couple close to retirement. Ask: type in the chat if you are approaching 65, still working, or retired. Please do not share personal information.</aside>
+  <footer class="ft"><span></span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-disc">
+  <header class="hd"><div class="kicker fx">Please read</div><h2 class="split">Important <em>disclaimer</em></h2></header>
+  <div class="bd">
+  <div class="dgrid"><p class="fx" style="--d:0.20s"><b>Education only.</b> This is general education, not individualized financial, legal or tax advice.</p><p class="fx" style="--d:0.28s"><b>Not the government.</b> Not affiliated with or endorsed by the U.S. government or the federal Medicare program.</p><p class="fx" style="--d:0.36s"><b>No plan specifics.</b> No plan-specific benefits are discussed tonight. No products are recommended.</p><p class="fx" style="--d:0.44s"><b>Examples are made up.</b> James and Patricia are fictional. Numbers are illustrations, not forecasts.</p><p class="fx" style="--d:0.52s"><b>Keep it private.</b> Please do not post personal health, money or enrollment details in the chat.</p><p class="fx" style="--d:0.60s"><b>Your situation is unique.</b> Talk with a licensed professional before you make a decision.</p></div></div>
+  <aside class="notes">Read the top line out loud. Remind people not to share personal information in the chat.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-big">
+  <header class="hd"><div class="kicker fx">The big picture</div><h2 class="split">What if retirement lasts <em>30 years?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="tline card fx" style="--d:.15s">
+    <div class="trk"><i class="fill"></i><span class="mk" style="left:0.0%"><b>65</b><em>Retire</em></span><span class="mk" style="left:33.3%"><b>75</b><em></em></span><span class="mk" style="left:66.7%"><b>85</b><em></em></span><span class="mk" style="left:100.0%"><b>95</b><em>30 years later</em></span></div>
+  </div>
+  <div class="three">
+    <div class="card ib fx" style="--d:0.45s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b>Health needs change</b></div><div class="card ib fx" style="--d:0.55s"><svg class="ic " viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><b>Costs go up</b></div><div class="card ib fx" style="--d:0.65s"><svg class="ic " viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b>Independence matters</b></div>
+  </div>
+  <div class="meet fx" style="--d:.8s"><div class="av">J</div><div class="av p">P</div><span><b>Meet James and Patricia.</b> Both 64. James still works. Patricia is thinking about retiring.</span></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>What worries you most about retirement?</span></div></div>
+  <aside class="notes">Retiring at 65 and living to 95 is 30 years. This is an example, not a life expectancy prediction. Health, prices and family life change over that time. James and Patricia need a plan for more than their retirement date.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-vid">
+  <header class="hd"><div class="kicker fx">Video</div><h2 class="split">James turns 65: <em>what's next?</em></h2></header>
+  <div class="bd">
+    <button class="vcard int fx" style="--d:.2s" data-v="medicare" aria-label="Play video in a new window">
+      <img src="img/medicare.jpg" alt="">
+      <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="vtag">Opens in a new window</span>
+    </button>
+    <div class="vside">
+      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>What should James do next? Review his job's health plan and the Medicare rules before he signs up for anything.</p></div>
+      <div class="band fx" style="--d:.5s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Play the video. Ask for A, B or C in the chat. The answer is C: review his employer coverage and the Medicare enrollment rules. Then move into the Medicare slides.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-win">
+  <header class="hd"><div class="kicker fx">Medicare</div><h2 class="split">Turning 65: your <em>7-month window</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="win"><div class="m fx" style="--d:0.20s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>3 before</span></div><div class="m fx" style="--d:0.27s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>2 before</span></div><div class="m fx" style="--d:0.34s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>1 before</span></div><div class="m fx hb" style="--d:0.41s"><span class=cake>65</span><span>Birthday month</span></div><div class="m fx" style="--d:0.48s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>1 after</span></div><div class="m fx" style="--d:0.55s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>2 after</span></div><div class="m fx" style="--d:0.62s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>3 after</span></div></div>
+  <div class="brace fx" style="--d:.8s"><i></i><span>Your sign-up window: 7 months</span><i></i></div>
+  <div class="two">
+    <div class="card fx" style="--d:.95s"><div class="ch">Already getting Social Security?</div><p>You are usually signed up for Parts A and B <b>automatically</b>.</p></div>
+    <div class="card fx" style="--d:1.05s"><div class="ch">Not yet?</div><p>You usually need to <b>apply</b>. Missing the window can cost you.</p></div>
+  </div></div></div>
+  <aside class="notes">The Initial Enrollment Period usually lasts seven months: three months before the month you turn 65, the birthday month, and three months after. If you already get Social Security, you may be enrolled in A and B automatically. Otherwise you generally need to apply.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-work">
+  <header class="hd"><div class="kicker fx">Medicare</div><h2 class="split">Still working <em>at 65?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="flow">
+    <div class="who card fx" style="--d:.15s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 13h18"/></svg><b>James</b><span>Has health insurance at work</span></div>
+    <div class="arr fx" style="--d:.3s"></div>
+    <div class="opts">
+      <div class="card hi fx" style="--d:.4s"><div class="lt2">A</div><div><b>Sign up for Part A</b><span>Hospital coverage. Usually no monthly cost.</span></div></div>
+      <div class="card fx" style="--d:.55s"><div class="lt2 b">B</div><div><b>Part B can often wait</b><span>If the work plan qualifies, no late penalty. He skips the monthly Part B cost for now.</span></div></div>
+    </div>
+  </div>
+  <div class="band fx" style="--d:.8s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>First, ask HR: <b>"Which plan pays first?"</b> At a company with fewer than 20 people, Medicare usually pays first.</span></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>James is turning 65. What should he do?</span></div></div>
+  <aside class="notes">If James keeps working past 65 with qualifying group coverage, he may be able to delay Part B without a late penalty. If Part A is premium-free, he might take Part A for extra hospital coverage and keep his employer plan for doctor visits. He should ask his benefits administrator which coverage pays first and whether the plan requires A and B at 65. With fewer than 20 employees, Medicare generally pays first.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-parts">
+  <header class="hd"><div class="kicker fx">Medicare</div><h2 class="split">Four parts. <em>Four purposes.</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="four"><div class="card pt4 fx" style="--d:0.20s"><div class="big">A</div><svg class="ic " viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="2"/></svg><b>Hospital</b><span>Hospital stays, skilled nursing, hospice</span></div><div class="card pt4 fx" style="--d:0.30s"><div class="big">B</div><svg class="ic " viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/></svg><b>Medical</b><span>Doctor visits, outpatient care, checkups</span></div><div class="card pt4 fx" style="--d:0.40s"><div class="big">C</div><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M12 10v4"/></svg><b>Medicare Advantage</b><span>A and B through a private plan</span></div><div class="card pt4 fx" style="--d:0.50s"><div class="big">D</div><svg class="ic " viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg><b>Prescription drugs</b><span>Helps pay for medicine</span></div></div>
+  <div class="band fx" style="--d:.8s"><span><b>A + B</b> = Original Medicare. Add <b>D</b> for drugs. Or get all of it through <b>C</b>.</span></div></div></div>
+  <aside class="notes">Part A: inpatient hospital, qualifying skilled nursing, hospice, some home health. Part B: doctor visits, outpatient care, preventive services, equipment. Part C, Medicare Advantage: your A and B benefits through a Medicare-approved private plan; you need A and B to join, and most include drug coverage. Part D: prescription drugs, standalone with Original Medicare or inside an Advantage plan.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-ways">
+  <header class="hd"><div class="kicker fx">Medicare</div><h2 class="split">Two ways to get <em>Medicare</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="ways">
+    <div class="card way fx" style="--d:.15s"><div class="ch">Original Medicare</div><div class="sub2">Run by the government</div>
+      <div class="stack"><span class="blk">A + B</span><span class="plus">+</span><span class="blk lt">Medigap <em>optional</em></span><span class="plus">+</span><span class="blk lt">Part D <em>separate</em></span></div>
+      <p>See any doctor who takes Medicare. Medigap helps cover your share.</p></div>
+    <div class="or fx" style="--d:.3s">or</div>
+    <div class="card way fx" style="--d:.4s"><div class="ch">Medicare Advantage</div><div class="sub2">Run by a private plan</div>
+      <div class="stack"><span class="blk all">A + B + usually D <em>in one plan</em></span></div>
+      <p>Networks and plan rules. Has a yearly out-of-pocket limit.</p></div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>What matters most: your doctors, low premiums or predictable costs?</span></div></div>
+  <aside class="notes">Original Medicare is run by the federal government. It has no yearly out-of-pocket limit on its own; Medigap can help pay your share and only works with Original Medicare. Medicare Advantage is offered by approved private insurers, usually includes Part D, and has networks and plan rules. You generally still pay the Part B premium either way.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-ice">
+  <header class="hd"><div class="kicker fx">Medicare</div><h2 class="split">Look beyond <em>the premium</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="iceg">
+    <svg class="berg fx" style="--d:.15s" viewBox="0 0 900 600">
+      <rect x="0" y="170" width="900" height="430" rx="24" class="sea"/>
+      <path class="tip" d="M360 170 L420 70 L470 110 L520 60 L580 170 Z"/>
+      <path class="under" d="M360 170 L580 170 L700 300 L660 470 L520 560 L330 540 L210 420 L250 280 Z"/>
+      <line x1="0" x2="900" y1="170" y2="170" class="wl"/>
+      <text x="470" y="150" class="tt" text-anchor="middle">Premium</text>
+      <text x="455" y="275" class="ut" text-anchor="middle">Deductibles</text>
+      <text x="455" y="335" class="ut" text-anchor="middle">Copays</text>
+      <text x="455" y="395" class="ut" text-anchor="middle">Drug costs</text>
+      <text x="455" y="455" class="ut" text-anchor="middle">Doctors in network</text>
+    </svg>
+    <div class="iside">
+      <p class="lead fx" style="--d:.4s">The lowest premium is <b>not always</b> the lowest cost.</p>
+      <div class="card fx" style="--d:.55s"><div class="ch">Compare the whole cost</div><p>Your doctors, your prescriptions and your total out-of-pocket.</p></div>
+      <div class="band fx" style="--d:.7s"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plans change. <b>Review every year.</b></span></div>
+    </div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Have you compared total costs, not just premiums?</span></div></div>
+  <aside class="notes">The lowest premium is not always the lowest overall cost. Compare premiums, deductibles, copays, coinsurance, drug costs and provider access. Advantage and Part D details can change every year, so review regularly. Switching into Medigap later may require health questions depending on your rights and state law.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-vid">
+  <header class="hd"><div class="kicker fx">Video</div><h2 class="split">Planning for <em>care</em></h2></header>
+  <div class="bd">
+    <button class="vcard int fx" style="--d:.2s" data-v="long-term-care" aria-label="Play video in a new window">
+      <img src="img/long-term-care.jpg" alt="">
+      <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="vtag">Opens in a new window</span>
+    </button>
+    <div class="vside">
+      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>What is the best first step? Talk with family about care wishes before care is needed.</p></div>
+      <div class="band fx" style="--d:.5s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Play the video. Ask for A, B or C in the chat. B is the best starting point. Ask whether people have talked with family about future care wishes, without asking anyone to share health details.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-adl">
+  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">What if you need <em>everyday help?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="row5"><div class="card ib fx" style="--d:0.15s"><svg class="ic " viewBox="0 0 24 24"><path d="M3 12h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M6 12V6a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></svg><b>Bathing</b></div><div class="card ib fx" style="--d:0.23s"><svg class="ic " viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><b>Dressing</b></div><div class="card ib fx" style="--d:0.31s"><svg class="ic " viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21V3c-2.2 0-3.5 3-3.5 6.5S15 14 17 14"/></svg><b>Eating</b></div><div class="card ib fx" style="--d:0.39s"><svg class="ic " viewBox="0 0 24 24"><path d="M6 21V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12M6 14h12M10 7V4h4v3"/></svg><b>Moving around</b></div><div class="card ib fx" style="--d:0.47s"><svg class="ic " viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Supervision</b></div></div>
+  <div class="wh fx" style="--d:.65s"><span class="lab">Where care happens</span><span class="pl"><svg class="ic " viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>At home</span><span class="pl"><svg class="ic " viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Assisted living</span><span class="pl"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="1"/><path d="M12 9.5v6M9 12.5h6M8 6V3h8v3"/></svg>Nursing facility</span></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Where would you want to receive care?</span></div></div>
+  <aside class="notes">Long-term care is help with daily activities like bathing, dressing, moving from a bed to a chair, and eating, plus supervision for memory problems. It can happen at home, in assisted living, or in a nursing facility.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-lim">
+  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">Medicare <em>does not</em> pay for most of it</h2></header>
+  <div class="bd"><div class="mid">
+  <div class="two">
+    <div class="card fx" style="--d:.15s"><div class="ch ok">Medicare may help with</div>
+      <ul><li class="fx" style="--d:0.30s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Short skilled nursing stays</span></li><li class="fx" style="--d:0.38s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Qualifying home health care</span></li><li class="fx" style="--d:0.46s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Hospice</span></li></ul></div>
+    <div class="card no2 fx" style="--d:.3s"><div class="ch no">Medicare generally won't pay for</div>
+      <ul><li class="fx" style="--d:0.50s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Help with bathing and dressing, day after day</span></li><li class="fx" style="--d:0.58s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Long stays in assisted living</span></li><li class="fx" style="--d:0.66s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Long-term custodial care</span></li></ul></div>
+  </div>
+  <div class="band fx" style="--d:.85s"><span>This <b>surprises many families.</b></span></div></div></div>
+  <aside class="notes">Medicare generally does not pay for long-term custodial care. It can pay for qualifying skilled nursing or home health care under specific rules, which is a different benefit. This distinction surprises many families.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-70">
+  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">A real <em>financial risk</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="seven">
+    <div class="ppl fx" style="--d:.15s"><i class="on" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:1"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:3"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:4"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:5"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:6"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:7"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:8"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:9"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i></div>
+    <div class="st"><b>7 in 10</b><span>people turning 65 may need long-term care at some point.</span></div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Have you ever helped care for a loved one?</span></div></div>
+  <aside class="notes">The Administration for Community Living estimates almost 70 percent of people turning 65 will need some type of long-term services and supports in their remaining years.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Source: Administration for Community Living (almost 70%).</span><span class="pn"></span></footer>
+</section>
+<section class="slide s-prep">
+  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">Prepare <em>before</em> care is needed</h2></header>
+  <div class="bd"><div class="mid">
+  <div class="three"><div class="card pc fx" style="--d:0.15s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div class="ch">Insurance</div><ul><li>Traditional long-term care</li><li>Hybrid life and care plans</li><li>Annuities with care riders</li></ul></div><div class="card pc fx" style="--d:0.27s"><svg class="ic " viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></svg><div class="ch">Resources</div><ul><li>Savings</li><li>Medicaid, if eligible</li></ul></div><div class="card pc fx" style="--d:0.39s"><svg class="ic " viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M13.5 20c.3-2.8 1.8-4.5 3.5-4.5s3.2 1.7 3.5 4.5"/></svg><div class="ch">Family</div><ul><li>Talk about care wishes</li><li>Power of attorney</li><li>Advance directives</li></ul></div></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Have you talked with your family about care wishes?</span></div></div>
+  <aside class="notes">Traditional long-term care insurance may reimburse eligible services, with benefit limits, waiting periods, inflation options and underwriting. Hybrid life and care designs vary, and using care benefits can reduce the death benefit. Some annuities offer care riders with their own costs and conditions. Self-funding works with enough assets. Medicaid is means-tested. Legal planning includes powers of attorney and advance directives. No one-size-fits-all answer, and no product recommendations tonight.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-inc">
+  <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Where will your <em>income</em> come from?</h2></header>
+  <div class="bd"><div class="mid">
+  <div class="incw">
+    <div class="tower"><div class="lay t1 fx" style="--d:0.56s"><b>Social Security and pensions</b><span>Steady monthly checks</span></div><div class="lay t2 fx" style="--d:0.44s"><b>Retirement accounts</b><span>401(k), 403(b), IRA</span></div><div class="lay t3 fx" style="--d:0.32s"><b>Savings and investments</b><span>Your cushion</span></div><div class="lay t4 fx" style="--d:0.20s"><b>Other income</b><span>Annuities, part-time work</span></div></div>
+    <div class="goal fx" style="--d:.8s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><b>Your monthly income</b><span>Most people need more than one source.</span></div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>How much monthly income will you need?</span></div></div>
+  <aside class="notes">Retirement income may come from several sources. Social Security and some pensions pay ongoing checks. Retirement accounts and savings need a thoughtful withdrawal plan. Annuities may provide contractual income depending on type and terms. Part-time work can help but should not be counted on forever.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-ss">
+  <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Social Security: <em>timing matters</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="bars3"><div class="bc lo fx" style="--d:0.20s"><div class="st"><b>$1,400</b></div><div class="bar" style="--h:56%"></div><div class="age">Age 62</div><div class="tag">30% less</div></div><div class="bc md fx" style="--d:0.35s"><div class="st"><b>$2,000</b></div><div class="bar" style="--h:81%"></div><div class="age">Age 67</div><div class="tag">Full benefit</div></div><div class="bc hi fx" style="--d:0.50s"><div class="st"><b>$2,480</b></div><div class="bar" style="--h:100%"></div><div class="age">Age 70</div><div class="tag">24% more</div></div></div>
+  <div class="band fx" style="--d:.9s"><span>Waiting can mean a bigger check. Also weigh your <b>health</b>, <b>work</b> and <b>spouse</b>.</span></div></div></div>
+  <aside class="notes">If your benefit is $2,000 a month at full retirement age 67: start at 62 and get about $1,400, 30 percent less. Start at 70 and get about $2,480, 24 percent more. Credits stop at 70. Your real benefit depends on your earnings, birth year and claim age. Also think about when you need the money, your health, work plans, taxes, and spousal and survivor benefits.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Illustration: $2,000 at full retirement age 67. Excludes future cost of living increases. Source: SSA.gov</span><span class="pn"></span></footer>
+</section>
+<section class="slide s-inf">
+  <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Will your money keep up with <em>inflation?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="infw">
+    <div class="bars5"><div class="bc fx" style="--d:0.20s"><div class="st"><b>$4,000</b></div><div class="bar" style="--h:55%"></div><div class="age">Today</div></div><div class="bc fx" style="--d:0.30s"><div class="st"><b>$4,637</b></div><div class="bar" style="--h:64%"></div><div class="age">Year 5</div></div><div class="bc fx" style="--d:0.40s"><div class="st"><b>$5,376</b></div><div class="bar" style="--h:74%"></div><div class="age">Year 10</div></div><div class="bc fx" style="--d:0.50s"><div class="st"><b>$6,232</b></div><div class="bar" style="--h:86%"></div><div class="age">Year 15</div></div><div class="bc fx" style="--d:0.60s"><div class="st"><b>$7,224</b></div><div class="bar" style="--h:100%"></div><div class="age">Year 20</div></div></div>
+    <div class="iside">
+      <div class="call card fx" style="--d:.8s"><b>+81%</b><span>more money needed for the same life in 20 years</span></div>
+      <p class="lead fx" style="--d:.95s">Same groceries. Same bills. <b>Bigger number.</b></p>
+    </div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Could your income keep pace?</span></div></div>
+  <aside class="notes">Three percent a year for 20 years turns $4,000 of monthly spending into about $7,224 for the same lifestyle. This is math, not a forecast. Real inflation varies, and healthcare can rise faster. Ask for broad categories like food, housing or utilities.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Hypothetical: $4,000 a month in expenses, rising 3% a year. Not a forecast.</span><span class="pn"></span></footer>
+</section>
+<section class="slide s-last">
+  <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Make your money <em>last</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="path"><div class="stp fx" style="--d:0.20s"><div class="n">1</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg><b>Budget and emergency cash</b><span>Know needs vs. wants</span></div></div><div class="stp fx" style="--d:0.34s"><div class="n">2</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M12 21v-7M12 14L5 7M12 14l7-7M3 7h4V3M21 7h-4V3"/></svg><b>Diversify</b><span>Don't rely on one thing</span></div></div><div class="stp fx" style="--d:0.48s"><div class="n">3</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan withdrawals</b><span>What to use, and when</span></div></div><div class="stp fx" style="--d:0.62s"><div class="n">4</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M6.5 8.5c-2 0-3.5 1.6-3.5 3.5s1.5 3.5 3.5 3.5c3.5 0 7.5-7 11-7 2 0 3.5 1.6 3.5 3.5s-1.5 3.5-3.5 3.5c-3.5 0-7.5-7-11-7z"/></svg><b>Lifetime income</b><span>Checks that don't run out</span></div></div></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Which income source would you use first?</span></div></div>
+  <aside class="notes">No universal formula. Separate essential and extra spending. Keep emergency cash. Diversification can reduce concentration risk but cannot guarantee against loss. Withdrawal plans should consider the order of market returns, taxes, swings and longevity. Some annuities offer guaranteed income but may carry fees, surrender charges and limits; guarantees depend on the insurer's claims-paying ability. See a licensed professional for personal advice.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-pill">
+  <header class="hd"><div class="kicker fx">Putting it together</div><h2 class="split">Three pillars. <em>One plan.</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="temple fx" style="--d:.15s">
+    <div class="roof">Your retirement plan</div>
+    <div class="cols"><div class="col fx" style="--d:0.35s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b>Health</b><span>Medicare</span></div><div class="col fx" style="--d:0.49s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Protection</b><span>Long-term care</span></div><div class="col fx" style="--d:0.63s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><b>Income</b><span>Money that lasts</span></div></div>
+    <div class="base"></div>
+  </div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>Discuss</b>Which pillar needs your attention first?</span></div></div>
+  <aside class="notes">These three affect each other. Healthcare choices change monthly spending. Care needs can strain money and family. Income decisions decide how well a household handles both. Back to James and Patricia: James needs to coordinate Medicare with work, both need a care conversation, and they need an income plan. The goal is not perfect, it is prepared.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-end">
+  <header class="hd"><div class="kicker fx">Thank you · Questions</div><h2 class="split">Your future deserves <em>a plan</em></h2></header>
+  <div class="bd">
+    <div class="lcol">
+      <p class="quote fx" style="--d:.15s">What is one step you can take in the next 30 days?</p>
+      <div class="three sm"><div class="card ib fx" style="--d:0.30s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b>Health</b></div><div class="card ib fx" style="--d:0.40s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Protection</b></div><div class="card ib fx" style="--d:0.50s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><b>Income</b></div></div>
+    </div>
+    <div class="card contact fx" style="--d:.4s">
+      <div class="ch">Let's talk</div>
+      <p class="t"><b>Sharon Rockhead</b><br>Financial Professional and Medicare Specialist</p>
+      <div class="ci"><svg class="ic " viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><span class="kk">Phone</span><b>973-352-0724</b></div></div>
+      <div class="ci"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><span class="kk">Email</span><b>srock7241@gmail.com</b></div></div>
+    </div>
+  </div>
+  <aside class="notes">Living longer can be a blessing, and planning for those years matters. Medicare, long-term care and retirement income are connected. If you want to talk about your own situation, schedule a free, no-obligation educational consultation. Leave time for general questions. Do not discuss plan-specific benefits during the event.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Educational only. Not affiliated with or endorsed by the U.S. government or Medicare. No plan-specific benefits discussed. Not individualized financial advice.</span><span class="pn"></span></footer>
+</section>
+</div><div id="bar"><i></i></div>
+<script>const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const bar = document.querySelector('#bar i');
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let idx = -1;
+
+// split headlines into letters (keeps <em> accents intact)
+document.querySelectorAll('.split').forEach(el => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const ws = document.createElement('span'); ws.className = 'wd';
+        [...w].forEach(c => { const cs = document.createElement('span'); cs.className = 'lt'; cs.style.setProperty('--i', i++); cs.textContent = c; ws.appendChild(cs); });
+        frag.appendChild(ws);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) walk(n);
+  });
+  walk(el);
+});
+
+slides.forEach((s, i) => { const pn = s.querySelector('.pn'); if (pn) pn.textContent = i + 1; });
+
+// numbers count up when their slide opens
+const NUMS = '.call>b,.st b,.tl b,.s-stand .bc span,.s-infl .ib span,.s-div .r2 b,.s-div .dv .v,.s-title .chip b,.s-plan .ci b.none';
+function countUp(s) {
+  if (RM) return;
+  s.querySelectorAll(NUMS).forEach(el => {
+    if (el.closest('.nocount')) return;
+    const src = el.dataset.src || (el.dataset.src = el.textContent);
+    const m = src.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+    if (!m) return;
+    const to = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+    const t0 = performance.now() + 450, dur = 1400;
+    const tick = now => {
+      const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      let v = (to * e).toFixed(dec);
+      if (comma) v = Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      el.textContent = m[1] + v + m[3];
+      if (k < 1 && s.classList.contains('active')) requestAnimationFrame(tick); else el.textContent = src;
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+// interactive S&P 500 chart: zoom buttons, hover a bar for its year, stats follow the zoom
+(function () {
+  const box = document.getElementById('sp');
+  if (!box) return;
+  const D = JSON.parse(box.dataset.sp), svg = document.getElementById('spsvg'), tip = document.getElementById('sptip');
+  const W = 1240, H = 540, L = 70, R = 14, T = 64, B = 46, NS = 'http://www.w3.org/2000/svg';
+  const zy = r => T + (40 - r) / 80 * (H - T - B);
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const pct = r => (r > 0 ? '+' : '') + r.toFixed(2) + '%';
+  const $ = id => document.getElementById(id);
+  let view = null;
+
+  function stats(ys, rs) {
+    const n = rs.length, up = rs.filter(r => r > 0).length;
+    let streak = 0, run = 0;
+    rs.forEach(r => { run = r < 0 ? run + 1 : 0; streak = Math.max(streak, run); });
+    const grow = rs.reduce((v, r) => v * (1 + r / 100), 10000), cagr = Math.pow(grow / 10000, 1 / n) - 1;
+    $('spup').textContent = `${up} of ${n}`;
+    $('spstreak').textContent = streak ? `Longest down streak: ${streak} year${streak > 1 ? 's' : ''}` : 'No down years in this stretch';
+    const rt = D.rt.slice(-n), cagrT = Math.pow(rt.reduce((v, r) => v * (1 + r / 100), 1), 1 / n) - 1;
+    $('spavg').textContent = `${(cagr * 100).toFixed(1)}% - ${(cagrT * 100).toFixed(1)}%`;
+    $('sprange').textContent = `${ys[0]} to ${ys[n - 1]}`;
+    const bi = rs.indexOf(Math.max(...rs)), wi = rs.indexOf(Math.min(...rs));
+    $('spbest').textContent = pct(rs[bi]); $('spbesty').textContent = `in ${ys[bi]}`;
+    $('spworst').textContent = pct(rs[wi]); $('spworsty').textContent = `in ${ys[wi]}`;
+    box.parentElement.querySelectorAll('.stats .st b').forEach(c => { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); });
+  }
+
+  function draw(n) {
+    const ys = D.y.slice(-n), rs = D.r.slice(-n), bw = (W - L - R) / n, gap = Math.min(8, bw * .18);
+    const cx = i => L + i * bw + bw / 2;
+    svg.textContent = '';
+    [-40, -20, 0, 20, 40].forEach(t => {
+      svg.append(el('line', { class: 'grid' + (t === 0 ? ' zero' : ''), x1: L, x2: W - R, y1: zy(t), y2: zy(t) }));
+      svg.append(el('text', { class: 'ax', x: L - 12, y: zy(t) + 6, 'text-anchor': 'end' }, (t > 0 ? '+' : '') + t + '%'));
+    });
+    const step = n <= 5 ? 1 : n <= 10 ? 1 : n <= 20 ? 2 : 5;
+    ys.forEach((y, i) => { if ((ys[n - 1] - y) % step === 0) svg.append(el('text', { class: 'ax', x: cx(i), y: H - 12, 'text-anchor': 'middle' }, y)); });
+    const bars = el('g', {});
+    rs.forEach((r, i) => {
+      const top = r >= 0 ? zy(r) : zy(0), h = Math.max(Math.abs(zy(r) - zy(0)), 2);
+      bars.append(el('rect', { class: `b6 ${r >= 0 ? 'up gr' : 'dn grd'}`, style: `--d:${(i * Math.min(.03, .9 / n)).toFixed(3)}s`, x: L + i * bw + gap / 2, y: top, width: bw - gap, height: h, rx: Math.min(4, bw / 8) }));
+    });
+    svg.append(bars);
+    if (n <= 10) rs.forEach((r, i) => svg.append(el('text', { class: 'vl sm fade', x: cx(i), y: r >= 0 ? zy(r) - 10 : zy(r) + 24, 'text-anchor': 'middle' }, pct(r).replace('.00', ''))));
+    else D.notes.forEach(([y, t1, t2, where]) => {
+      const i = ys.indexOf(y);
+      if (i < 0) return;
+      const r = rs[i], g = el('g', { class: 'fade' });
+      let x = cx(i), ty, anchor = 'middle';
+      if (where === 'top') {
+        g.append(el('line', { class: 'lead', x1: x, x2: x, y1: 44, y2: zy(r) - 6 }));
+        ty = 14; anchor = i < n / 2 ? 'start' : 'end'; x += anchor === 'start' ? -10 : 10;
+      } else if (where === 'side') { ty = zy(-30); x += bw / 2 + 8; anchor = 'start'; }
+      else ty = zy(r) + 30;
+      g.append(el('text', { class: 'an', x, y: ty, 'text-anchor': anchor }, t1));
+      g.append(el('text', { class: 'an2', x, y: ty + 22, 'text-anchor': anchor }, t2));
+      svg.append(g);
+    });
+    const guide = el('line', { class: 'guide', x1: 0, x2: 0, y1: T - 20, y2: H - B });
+    svg.append(guide);
+    const hit = el('rect', { x: L, y: 0, width: W - L - R, height: H - B, fill: 'transparent' });
+    svg.append(hit);
+    view = { ys, rs, bw, cx, guide, n };
+    stats(ys, rs);
+  }
+
+  function hover(e) {
+    if (!view) return;
+    const p = svg.getBoundingClientRect(), sx = (e.touches ? e.touches[0].clientX : e.clientX) - p.left;
+    const x = sx / p.width * W, i = Math.max(0, Math.min(view.n - 1, Math.floor((x - L) / view.bw)));
+    const r = view.rs[i], gx = view.cx(i);
+    view.guide.setAttribute('x1', gx); view.guide.setAttribute('x2', gx); view.guide.classList.add('on');
+    svg.querySelectorAll('.b6').forEach((b, k) => b.classList.toggle('dim', k !== i));
+    tip.innerHTML = `<b>${view.ys[i]}</b><span class="${r >= 0 ? 'up' : 'dn'}">${pct(r)}</span>`;
+    tip.style.left = (gx / W * 100) + '%';
+    tip.classList.add('on');
+  }
+  function leave() {
+    if (!view) return;
+    view.guide.classList.remove('on'); tip.classList.remove('on');
+    svg.querySelectorAll('.b6').forEach(b => b.classList.remove('dim'));
+  }
+  svg.addEventListener('mousemove', hover);
+  svg.addEventListener('touchmove', hover, { passive: true });
+  svg.addEventListener('mouseleave', leave);
+  box.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.zoom button').forEach(x => x.classList.toggle('on', x === b));
+    leave(); draw(+b.dataset.n);
+  }));
+  draw(40);
+})();
+
+// live debt clocks: value = snapshot + rate x seconds since the snapshot
+const ticks = [...document.querySelectorAll('.tick')];
+if (ticks.length) (function loop() {
+  const now = Date.now();
+  ticks.forEach(el => {
+    const v = +el.dataset.v + +el.dataset.r * (now - +el.dataset.t0) / 1000, dec = +el.dataset.dec;
+    el.textContent = '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  });
+  setTimeout(loop, 90);
+})();
+
+// interactive dollar cost averaging chart: every year labeled, hover for value vs. what you put in
+(function () {
+  const box = document.getElementById('dc');
+  if (!box) return;
+  const D = JSON.parse(box.dataset.dc), svg = document.getElementById('dcsvg'), tip = document.getElementById('dctip');
+  const W = 1680, H = 430, L = 96, R = 24, T = 24, B = 44, NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const usd = v => v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${Math.round(v / 1000)}K` : `$${Math.round(v)}`;
+  const crashes = [[2000, 2002, 'Dot-com bust'], [2008, 2008, 'Financial crisis'], [2022, 2022, 'Rate hikes']];
+  let view = null;
+
+  function draw(n) {
+    const total = D.m.length / 12, y0 = D.y0 + total - n, k0 = (y0 - D.y0) * 12;
+    const m = D.m.slice(k0), put = m.map((_, k) => 300 * (k0 + k + 1));
+    const top = Math.max(...m), step = top > 400000 ? 200000 : top > 150000 ? 50000 : top > 60000 ? 20000 : 10000;
+    const ymax = Math.ceil(top * 1.08 / step) * step, base = k0 ? Math.floor(Math.min(...put, ...m) / step) * step : 0;
+    const sx = k => L + k / m.length * (W - L - R), sy = v => T + (1 - (v - base) / (ymax - base)) * (H - T - B);
+    svg.textContent = '';
+    for (let t = base; t <= ymax; t += step) {
+      svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: sy(t), y2: sy(t) }));
+      svg.append(el('text', { class: 'ax', x: L - 14, y: sy(t) + 6, 'text-anchor': 'end' }, t ? usd(t) : '$0'));
+    }
+    for (let y = 0; y < n; y++) svg.append(el('text', { class: 'ax' + (n > 20 ? ' sm' : ''), x: sx(y * 12 + 6), y: H - 12, 'text-anchor': 'middle' }, n > 20 ? `'${String(y0 + y).slice(2)}` : y0 + y));
+    const pts = arr => arr.map((v, k) => `${k ? 'L' : 'M'}${sx(k + 1).toFixed(1)} ${sy(v).toFixed(1)}`).join(' ');
+    const bandsAt = svg.childNodes.length;
+    svg.append(el('path', { class: 'area', d: `M${sx(0)} ${sy(k0 ? m[0] : base)} ` + pts(m).replace(/^M/, 'L') + ` L${sx(m.length)} ${sy(base)} L${sx(0)} ${sy(base)} Z` }));
+    svg.append(el('path', { class: 'ln gry thin draw', pathLength: 1, style: '--d:.1s', d: pts(put) }));
+    svg.append(el('path', { class: 'ln tea draw', pathLength: 1, style: '--d:.2s', d: pts(m) }));
+    crashes.forEach(([a, b, lab]) => {
+      const k1 = Math.max(0, (a - y0) * 12), k2 = Math.min(m.length, (b - y0 + 1) * 12);
+      if (k2 <= 0 || k1 >= m.length) return;
+      const g = el('g', { class: 'fade' });
+      g.append(el('rect', { class: 'band', x: sx(k1), y: T, width: sx(k2) - sx(k1), height: H - B - T }));
+      let lo = k1; for (let k = k1; k < k2; k++) if (m[k] < m[lo]) lo = k;
+      g.append(el('circle', { class: 'pt rst', cx: sx(lo + 1), cy: sy(m[lo]), r: 7 }));
+      g.append(el('text', { class: 'an', x: (sx(k1) + sx(k2)) / 2, y: T + 26, 'text-anchor': 'middle' }, lab));
+      svg.append(g);
+    });
+    svg.querySelectorAll('g.fade').forEach(g => { if (g.querySelector('rect.band')) svg.insertBefore(g, svg.childNodes[bandsAt]); });
+    const guide = el('line', { class: 'guide', x1: 0, x2: 0, y1: T, y2: H - B }), dot = el('circle', { class: 'pt tea', r: 8, cx: -99, cy: -99 });
+    svg.append(guide, dot);
+    view = { m, put, sx, sy, y0, guide, dot };
+    box.querySelector('#dcrange').textContent = `${y0} to ${D.y0 + total - 1}`;
+  }
+
+  function hover(e) {
+    if (!view) return;
+    const p = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - p.left) / p.width * W;
+    const k = Math.max(0, Math.min(view.m.length - 1, Math.round((x - L) / (W - L - R) * view.m.length) - 1));
+    const gx = view.sx(k + 1), v = view.m[k], pin = view.put[k], yr = view.y0 + Math.floor(k / 12);
+    const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][k % 12];
+    view.guide.setAttribute('x1', gx); view.guide.setAttribute('x2', gx); view.guide.classList.add('on');
+    view.dot.setAttribute('cx', gx); view.dot.setAttribute('cy', view.sy(v));
+    tip.innerHTML = `<b>${mon} ${yr}</b><span class="up">${usd(v)}</span><em>put in ${usd(pin)}</em>`;
+    tip.style.left = Math.min(88, Math.max(8, gx / W * 100)) + '%';
+    tip.classList.add('on');
+  }
+  function leave() { if (!view) return; view.guide.classList.remove('on'); view.dot.setAttribute('cx', -99); tip.classList.remove('on'); }
+  svg.addEventListener('mousemove', hover);
+  svg.addEventListener('touchmove', hover, { passive: true });
+  svg.addEventListener('mouseleave', leave);
+  box.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.zoom button').forEach(x => x.classList.toggle('on', x === b));
+    leave(); draw(+b.dataset.n);
+  }));
+  draw(26);
+})();
+
+// time in the market: drop the N best days and redraw $10,000
+(function () {
+  const box = document.getElementById('tm');
+  if (!box) return;
+  const D = JSON.parse(box.dataset.tm), svg = document.getElementById('tmsvg'), tip = document.getElementById('tmtip');
+  const W = 1100, H = 440, L = 86, R = 20, T = 20, B = 40, NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const usd = v => `$${Math.round(v).toLocaleString('en-US')}`;
+  const rank = D.r.map((r, i) => i).sort((a, b) => D.r[b] - D.r[a]);
+  const full = []; let v = 10000; D.r.forEach(r => { v *= 1 + r; full.push(v); });
+  const ymax = 35000, sx = i => L + i / (D.r.length - 1) * (W - L - R), sy = v => T + (1 - v / ymax) * (H - T - B);
+  const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)} ${sy(v).toFixed(1)}`).join(' ');
+  let view = null;
+
+  function draw(k) {
+    const skip = new Set(rank.slice(0, k)), miss = []; let w = 10000;
+    D.r.forEach((r, i) => { if (!skip.has(i)) w *= 1 + r; miss.push(w); });
+    svg.textContent = '';
+    [0, 10000, 20000, 30000].forEach(t => {
+      svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: sy(t), y2: sy(t) }));
+      svg.append(el('text', { class: 'ax', x: L - 12, y: sy(t) + 6, 'text-anchor': 'end' }, t ? `$${t / 1000}K` : '$0'));
+    });
+    svg.append(el('line', { class: 'ref', x1: L, x2: W - R, y1: sy(10000), y2: sy(10000) }));
+    let last = '';
+    D.d.forEach((d, i) => { const y = d.slice(0, 4); if (y !== last) { last = y; svg.append(el('text', { class: 'ax', x: sx(i) + 30, y: H - 10, 'text-anchor': 'middle' }, y)); } });
+    if (k) svg.append(el('path', { class: 'ln gry thin', d: path(full) }));
+    svg.append(el('path', { class: 'area', d: path(miss) + ` L${sx(miss.length - 1)} ${sy(0)} L${sx(0)} ${sy(0)} Z` }));
+    svg.append(el('path', { class: 'ln ' + (k ? 'rst' : 'tea') + ' draw', pathLength: 1, d: path(miss) }));
+    rank.slice(0, k).forEach((i, n) => svg.append(el('circle', { class: 'missed', cx: sx(i), cy: sy(full[i]), r: 6, style: `--n:${n}` })));
+    const guide = el('line', { class: 'guide', x1: 0, x2: 0, y1: T, y2: H - B });
+    svg.append(guide);
+    view = { miss, guide, skip };
+    const end = miss[miss.length - 1];
+    document.getElementById('tmval').textContent = usd(end);
+    document.getElementById('tmlab').textContent = k ? `Missed the ${k} best days` : 'Stayed invested the whole time';
+    document.getElementById('tmlost').textContent = usd(full[full.length - 1] - end);
+    box.querySelector('.readout').classList.toggle('bad', !!k);
+  }
+
+  function hover(e) {
+    if (!view) return;
+    const p = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - p.left) / p.width * W;
+    const i = Math.max(0, Math.min(D.r.length - 1, Math.round((x - L) / (W - L - R) * (D.r.length - 1))));
+    view.guide.setAttribute('x1', sx(i)); view.guide.setAttribute('x2', sx(i)); view.guide.classList.add('on');
+    const r = D.r[i], dt = new Date(D.d[i] + 'T12:00:00');
+    tip.innerHTML = `<b>${dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</b><span class="${r >= 0 ? 'up' : 'dn'}">${r >= 0 ? '+' : ''}${(r * 100).toFixed(2)}% that day</span><em>${usd(view.miss[i])}</em>${view.skip.has(i) ? '<i>missed</i>' : ''}`;
+    tip.style.left = Math.min(86, Math.max(10, sx(i) / W * 100)) + '%';
+    tip.classList.add('on');
+  }
+  svg.addEventListener('mousemove', hover);
+  svg.addEventListener('touchmove', hover, { passive: true });
+  svg.addEventListener('mouseleave', () => { if (view) view.guide.classList.remove('on'); tip.classList.remove('on'); });
+  box.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.zoom button').forEach(x => x.classList.toggle('on', x === b));
+    draw(+b.dataset.k);
+  }));
+  draw(0);
+})();
+
+// stayed invested vs. sold low, bought high (40 years, yearly)
+(function () {
+  const box = document.getElementById('tl');
+  if (!box) return;
+  const D = JSON.parse(box.dataset.tl), svg = document.getElementById('tlsvg'), tip = document.getElementById('tltip');
+  const W = 1100, H = 420, L = 86, R = 24, T = 16, B = 40, NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const usd = v => v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000)}K`;
+  const n = D.y.length, ymax = 350000;
+  const sx = i => L + i / (n - 1) * (W - L - R), sy = v => T + (1 - v / ymax) * (H - T - B);
+  const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)} ${sy(v).toFixed(1)}`).join(' ');
+  let guide;
+
+  function draw(mode) {
+    svg.textContent = '';
+    if (mode !== 'a') D.out.forEach(y => { const i = D.y.indexOf(y); svg.append(el('rect', { class: 'cash fade', x: sx(i - 1), y: T, width: sx(i) - sx(i - 1), height: H - T - B })); });
+    [0, 100000, 200000, 300000].forEach(t => {
+      svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: sy(t), y2: sy(t) }));
+      svg.append(el('text', { class: 'ax', x: L - 12, y: sy(t) + 6, 'text-anchor': 'end' }, t ? `$${t / 1000}K` : '$0'));
+    });
+    D.y.forEach((y, i) => { if (y % 5 === 0) svg.append(el('text', { class: 'ax', x: sx(i), y: H - 10, 'text-anchor': 'middle' }, y)); });
+    if (mode !== 'b') {
+      svg.append(el('path', { class: 'area', d: path(D.a) + ` L${sx(n - 1)} ${sy(0)} L${sx(0)} ${sy(0)} Z` }));
+      svg.append(el('path', { class: 'ln tea draw', pathLength: 1, d: path(D.a) }));
+      svg.append(el('circle', { class: 'pt tea', cx: sx(n - 1), cy: sy(D.a[n - 1]), r: 8 }));
+    }
+    if (mode !== 'a') {
+      svg.append(el('path', { class: 'ln rst draw', pathLength: 1, style: '--d:.25s', d: path(D.b) }));
+      svg.append(el('circle', { class: 'pt rst', cx: sx(n - 1), cy: sy(D.b[n - 1]), r: 8 }));
+    }
+    guide = el('line', { class: 'guide', x1: 0, x2: 0, y1: T, y2: H - B });
+    svg.append(guide);
+    box.querySelector('.ra').classList.toggle('dim', mode === 'b');
+    box.querySelector('.rb').classList.toggle('show', mode !== 'a');
+  }
+
+  function hover(e) {
+    const p = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - p.left) / p.width * W;
+    const i = Math.max(1, Math.min(n - 1, Math.round((x - L) / (W - L - R) * (n - 1))));
+    guide.setAttribute('x1', sx(i)); guide.setAttribute('x2', sx(i)); guide.classList.add('on');
+    const y = D.y[i], r = D.r[i - 1], cash = D.out.includes(y);
+    tip.innerHTML = `<b>${y}</b><span class="${r >= 0 ? 'up' : 'dn'}">${r >= 0 ? '+' : ''}${r.toFixed(1)}%</span><em>Stayed ${usd(D.a[i])}</em><em class="dn">Timer ${usd(D.b[i])}</em>${cash ? '<i>in cash</i>' : ''}`;
+    tip.style.left = Math.min(84, Math.max(12, sx(i) / W * 100)) + '%';
+    tip.classList.add('on');
+  }
+  svg.addEventListener('mousemove', hover);
+  svg.addEventListener('touchmove', hover, { passive: true });
+  svg.addEventListener('mouseleave', () => { guide.classList.remove('on'); tip.classList.remove('on'); });
+  box.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.zoom button').forEach(x => x.classList.toggle('on', x === b));
+    draw(b.dataset.v);
+  }));
+  draw('a');
+})();
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+}
+
+function go(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (n === idx) return;
+  const prev = slides[idx];
+  stage.classList.toggle('back', n < idx);
+  if (prev) { prev.classList.remove('active'); prev.classList.add('leaving'); setTimeout(() => prev.classList.remove('leaving'), 1000); }
+  idx = n;
+  const s = slides[idx];
+  s.classList.remove('leaving'); s.classList.add('active');
+  root.style.setProperty('--p', (idx / (slides.length - 1)).toFixed(3));
+  bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+  history.replaceState(null, '', '#' + (idx + 1));
+  countUp(s);
+}
+
+addEventListener('resize', fit);
+addEventListener('mousemove', e => {
+  root.style.setProperty('--mx', (e.clientX / innerWidth - .5) * 2);
+  root.style.setProperty('--my', (e.clientY / innerHeight - .5) * 2);
+});
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+});
+addEventListener('click', e => { if (e.target.closest('.int')) return; go(idx + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+  tx = null;
+});
+
+fit();
+go((parseInt(location.hash.slice(1)) || 1) - 1);
+
+(function(){
+  const np=document.createElement('div');np.id='np';document.body.appendChild(np);
+  const show=()=>{const s=document.querySelector('.slide.active');const n=s&&s.querySelector('.notes');np.innerHTML='<b>Presenter notes · press N to hide</b>'+(n?n.innerHTML:'');};
+  addEventListener('keydown',e=>{if(e.key==='n'||e.key==='N'){np.classList.toggle('on');show();}});
+  new MutationObserver(()=>{if(np.classList.contains('on'))show();}).observe(document.getElementById('stage'),{subtree:true,attributes:true,attributeFilter:['class']});
+  document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();
+    const w=Math.min(1280,screen.availWidth-80),h=Math.round(w*9/16)+60;
+    window.open('video.html?v='+b.dataset.v,'llps_'+b.dataset.v,`popup=yes,width=${w},height=${h},left=${Math.round((screen.availWidth-w)/2)},top=60`);
+  }));
+})();
+</script></body></html>
