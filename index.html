@@ -899,7 +899,11 @@ body{font-family:var(--sans)}
 .vcard .play svg{width:66px;height:66px;fill:var(--tea);margin-left:8px}
 .vcard .vtag{position:absolute;left:24px;bottom:22px;padding:10px 18px;border-radius:999px;background:rgba(10,30,32,.7);color:#fff;font-size:20px;font-weight:600}
 .vside{display:grid;gap:24px}
-.vside .q{font-weight:600;font-size:30px;margin:0 0 14px}
+.qbig{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:34px}
+.qbig .card{display:flex;flex-direction:column;gap:22px;padding:40px 34px;font-size:30px;line-height:1.3;color:var(--ink)}
+.qbig .card b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--tea);color:#fff;font-size:32px}
+.s-quiz .band{font-size:28px;justify-self:start}
+.s-quiz .band .ic{width:34px;height:34px}
 .qz{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .qz li{display:flex;gap:14px;align-items:flex-start;font-size:24px;line-height:1.3}
 .qz li b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tea);color:#fff;font-size:20px}
@@ -1127,12 +1131,18 @@ body{font-family:var(--sans)}
       <span class="vtag">Opens in a new tab</span>
     </button>
     <div class="vside">
-      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p class="q">What should James do next?</p>
-        <ol class="qz"><li class="fx" style="--d:0.45s"><b>A</b><span>Enroll in everything immediately.</span></li><li class="fx" style="--d:0.53s"><b>B</b><span>Ignore Medicare until retirement.</span></li><li class="fx" style="--d:0.61s"><b>C</b><span>Review his employer coverage and Medicare enrollment rules.</span></li></ol></div>
-      <div class="band fx" style="--d:.5s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div>
+      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>Watch it together. The question is on the <b>next slide</b>.</p></div>
     </div>
   </div>
-  <aside class="notes">Play the video. Ask for A, B or C in the chat. The answer is C: review his employer coverage and the Medicare enrollment rules. Then move into the Medicare slides.</aside>
+  <aside class="notes">Play the video. When it ends, close the video tab and go to the next slide for the question.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-quiz">
+  <header class="hd"><div class="kicker fx">Your turn</div><h2 class="split">What should James <em>do next?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="qbig"><div class="card fx" style="--d:0.20s"><b>A</b><span>Enroll in everything immediately.</span></div><div class="card fx" style="--d:0.32s"><b>B</b><span>Ignore Medicare until retirement.</span></div><div class="card fx" style="--d:0.44s"><b>C</b><span>Review his employer coverage and Medicare enrollment rules.</span></div></div>
+  <div class="band fx" style="--d:.7s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div></div></div>
+  <aside class="notes">Ask for A, B or C in the chat. The answer is C: review his employer coverage and the Medicare enrollment rules. Then move into the Medicare slides.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-work">
@@ -1209,12 +1219,18 @@ body{font-family:var(--sans)}
       <span class="vtag">Opens in a new tab</span>
     </button>
     <div class="vside">
-      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p class="q">What should James and Patricia do first?</p>
-        <ol class="qz"><li class="fx" style="--d:0.45s"><b>A</b><span>Assume Medicare will pay for everything.</span></li><li class="fx" style="--d:0.53s"><b>B</b><span>Discuss their care preferences and explore financial options.</span></li><li class="fx" style="--d:0.61s"><b>C</b><span>Assume their children will handle it.</span></li></ol></div>
-      <div class="band fx" style="--d:.5s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div>
+      <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>Watch it together. The question is on the <b>next slide</b>.</p></div>
     </div>
   </div>
-  <aside class="notes">Play the video. Ask for A, B or C in the chat. B is the best starting point. Ask whether people have talked with family about future care wishes, without asking anyone to share health details.</aside>
+  <aside class="notes">Play the video. When it ends, close the video tab and go to the next slide for the question.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
+</section>
+<section class="slide s-quiz">
+  <header class="hd"><div class="kicker fx">Your turn</div><h2 class="split">What should James and Patricia <em>do first?</em></h2></header>
+  <div class="bd"><div class="mid">
+  <div class="qbig"><div class="card fx" style="--d:0.20s"><b>A</b><span>Assume Medicare will pay for everything.</span></div><div class="card fx" style="--d:0.32s"><b>B</b><span>Discuss their care preferences and explore financial options.</span></div><div class="card fx" style="--d:0.44s"><b>C</b><span>Assume their children will handle it.</span></div></div>
+  <div class="band fx" style="--d:.7s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div></div></div>
+  <aside class="notes">Ask for A, B or C in the chat. The answer is B: discuss their care preferences and explore financial options. Ask whether people have talked with family about future care wishes, without asking anyone to share health details.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-adl">
