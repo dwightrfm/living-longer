@@ -903,6 +903,12 @@ body{font-family:var(--sans)}
 .qbig .card{display:flex;flex-direction:column;gap:22px;padding:40px 34px;font-size:30px;line-height:1.3;color:var(--ink)}
 .qbig .card b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--tea);color:#fff;font-size:32px}
 .s-quiz .band{font-size:28px;justify-self:start}
+.qbig{cursor:pointer}
+.qbig .card{position:relative;transition:opacity .4s,background .4s,border-color .4s,transform .4s}
+.qbig .ok{position:absolute;top:30px;right:30px;font-style:normal;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tea);opacity:0;transition:opacity .4s}
+.qbig.rev .card:not([data-ok]){opacity:.4}
+.qbig.rev .card[data-ok]{background:var(--teabg);border-color:var(--tea);box-shadow:0 0 0 3px var(--tea);transform:translateY(-6px)}
+.qbig.rev .card[data-ok] .ok{opacity:1}
 .s-quiz .band .ic{width:34px;height:34px}
 .qz{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .qz li{display:flex;gap:14px;align-items:flex-start;font-size:24px;line-height:1.3}
@@ -1140,9 +1146,9 @@ body{font-family:var(--sans)}
 <section class="slide s-quiz">
   <header class="hd"><div class="kicker fx">Your turn</div><h2 class="split">What should James <em>do next?</em></h2></header>
   <div class="bd"><div class="mid">
-  <div class="qbig"><div class="card fx" style="--d:0.20s"><b>A</b><span>Enroll in everything immediately.</span></div><div class="card fx" style="--d:0.32s"><b>B</b><span>Ignore Medicare until retirement.</span></div><div class="card fx" style="--d:0.44s"><b>C</b><span>Review his employer coverage and Medicare enrollment rules.</span></div></div>
+  <div class="qbig int"><div class="card fx" style="--d:0.20s"><b>A</b><span>Enroll in everything immediately.</span><i class="ok">Answer</i></div><div class="card fx" style="--d:0.32s"><b>B</b><span>Ignore Medicare until retirement.</span><i class="ok">Answer</i></div><div class="card fx" data-ok style="--d:0.44s"><b>C</b><span>Review his employer coverage and Medicare enrollment rules.</span><i class="ok">Answer</i></div></div>
   <div class="band fx" style="--d:.7s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div></div></div>
-  <aside class="notes">Ask for A, B or C in the chat. The answer is C: review his employer coverage and the Medicare enrollment rules. Then move into the Medicare slides.</aside>
+  <aside class="notes">Ask for A, B or C in the chat. Click the choices to reveal the answer. The answer is C: review his employer coverage and the Medicare enrollment rules. Then move into the Medicare slides.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-work">
@@ -1228,9 +1234,9 @@ body{font-family:var(--sans)}
 <section class="slide s-quiz">
   <header class="hd"><div class="kicker fx">Your turn</div><h2 class="split">What should James and Patricia <em>do first?</em></h2></header>
   <div class="bd"><div class="mid">
-  <div class="qbig"><div class="card fx" style="--d:0.20s"><b>A</b><span>Assume Medicare will pay for everything.</span></div><div class="card fx" style="--d:0.32s"><b>B</b><span>Discuss their care preferences and explore financial options.</span></div><div class="card fx" style="--d:0.44s"><b>C</b><span>Assume their children will handle it.</span></div></div>
+  <div class="qbig int"><div class="card fx" style="--d:0.20s"><b>A</b><span>Assume Medicare will pay for everything.</span><i class="ok">Answer</i></div><div class="card fx" data-ok style="--d:0.32s"><b>B</b><span>Discuss their care preferences and explore financial options.</span><i class="ok">Answer</i></div><div class="card fx" style="--d:0.44s"><b>C</b><span>Assume their children will handle it.</span><i class="ok">Answer</i></div></div>
   <div class="band fx" style="--d:.7s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Type <b>A</b>, <b>B</b> or <b>C</b> in the chat.</span></div></div></div>
-  <aside class="notes">Ask for A, B or C in the chat. The answer is B: discuss their care preferences and explore financial options. Ask whether people have talked with family about future care wishes, without asking anyone to share health details.</aside>
+  <aside class="notes">Ask for A, B or C in the chat. Click the choices to reveal the answer. The answer is B: discuss their care preferences and explore financial options. Ask whether people have talked with family about future care wishes, without asking anyone to share health details.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-adl">
@@ -1731,6 +1737,7 @@ go((parseInt(location.hash.slice(1)) || 1) - 1);
   const show=()=>{const s=document.querySelector('.slide.active');const n=s&&s.querySelector('.notes');np.innerHTML='<b>Presenter notes · press N to hide</b>'+(n?n.innerHTML:'');};
   addEventListener('keydown',e=>{if(e.key==='n'||e.key==='N'){np.classList.toggle('on');show();}});
   new MutationObserver(()=>{if(np.classList.contains('on'))show();}).observe(document.getElementById('stage'),{subtree:true,attributes:true,attributeFilter:['class']});
+  document.querySelectorAll('.qbig').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();g.classList.toggle('rev');}));
   document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',e=>{
     e.stopPropagation();
     window.open('video.html?v='+b.dataset.v,'_blank');
