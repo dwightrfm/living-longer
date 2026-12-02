@@ -1083,6 +1083,26 @@ body{font-family:var(--sans)}
 .contact .ci{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .contact .ci .ic{width:40px;height:40px}
 .contact .ci b{display:block;font-size:32px}
+
+/* edits 2026-12-02 */
+.s-lim .one ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px}
+.s-lim .one li{white-space:nowrap}
+.s-prep .opts .card.pc{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:40px 44px}
+.s-prep .opts .card.pc .ic{margin-bottom:6px}
+.s-prep .opts .card.pc .ch{margin-bottom:16px}
+.opt{font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tea);margin-bottom:16px}
+.opt span{letter-spacing:.04em;text-transform:none;font-weight:500;color:var(--mut);margin-left:10px;font-size:19px}
+.pc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pc ol li{display:flex;align-items:center;gap:14px;font-size:29px;color:var(--mut)}
+.pc ol li::before{display:none}
+.pc ol li i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;background:var(--teabg);color:var(--tea);display:grid;place-items:center;font-size:20px;font-weight:700}
+.tower{gap:10px}
+.tower .lay{padding:18px 34px}
+.lay.t1{background:#0a6462}.lay.t2{background:#0b6f6d}.lay.t3{background:#1a8c88}.lay.t4{background:#2e9b97}.lay.t5{background:#4fb0ab}.lay.t6{background:#7cc6c1}
+.path.nonum::before{display:none}
+.path.nonum{align-items:stretch}
+.path.nonum .stp .card{flex:1}
+.stp .card em.aa{font-style:normal;font-size:24px;font-weight:600;color:var(--tea);margin-top:-8px}
 </style></head>
 <body><div id="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div id="grain"></div>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1243,16 +1263,12 @@ body{font-family:var(--sans)}
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-lim">
-  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">Medicare <em>does not</em> pay for most of it</h2></header>
+  <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">Medicare <em>does not</em> pay for most of long-term care</h2></header>
   <div class="bd"><div class="mid">
-  <div class="two">
-    <div class="card fx" style="--d:.15s"><div class="ch ok">Medicare may help with</div>
-      <ul><li class="fx" style="--d:0.30s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Short skilled nursing stays</span></li><li class="fx" style="--d:0.38s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Qualifying home health care</span></li><li class="fx" style="--d:0.46s"><svg class="ic ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Hospice</span></li></ul></div>
-    <div class="card no2 fx" style="--d:.3s"><div class="ch no">Medicare generally won't pay for</div>
-      <ul><li class="fx" style="--d:0.50s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Help with bathing and dressing, day after day</span></li><li class="fx" style="--d:0.58s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Long stays in assisted living</span></li><li class="fx" style="--d:0.66s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Long-term custodial care</span></li></ul></div>
-  </div>
-  <div class="band fx" style="--d:.85s"><span>This <b>surprises many families.</b></span></div></div></div>
-  <aside class="notes">Medicare generally does not pay for long-term custodial care. It can pay for qualifying skilled nursing or home health care under specific rules, which is a different benefit. This distinction surprises many families.</aside>
+  <div class="card no2 one fx" style="--d:.15s"><div class="ch no">Medicare generally won't pay for</div>
+      <ul><li class="fx" style="--d:0.30s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Bathing and dressing, day after day</span></li><li class="fx" style="--d:0.38s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Assisted living, long stays</span></li><li class="fx" style="--d:0.46s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Home health care</span></li><li class="fx" style="--d:0.54s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Custodial care</span></li><li class="fx" style="--d:0.62s"><svg class="ic no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span>Home modifications, like wheelchair access</span></li></ul></div>
+  <div class="band fx" style="--d:.85s"><span>Medicare is <b>health coverage</b>, not long-term care coverage.</span></div></div></div>
+  <aside class="notes">Drive this home: Medicare is health coverage, not long-term care coverage. It generally will not pay for help with bathing and dressing day after day, long stays in assisted living, ongoing home health care, custodial care, or changes to the home like wheelchair access. Medicare can pay for some short skilled nursing stays and qualifying home health care under specific rules, which is a different benefit. This surprises many families.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-70">
@@ -1262,27 +1278,27 @@ body{font-family:var(--sans)}
     <div class="ppl fx" style="--d:.15s"><i class="on" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:1"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:3"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:4"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:5"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="on" style="--k:6"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:7"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:8"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i><i class="" style="--k:9"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M4 22c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></svg></i></div>
     <div class="st duo"><div><b>70%</b><span>of individuals turning 65 may need long-term care.</span></div><div><b>90%</b><span>of couples: at least one of the two may need it.</span></div></div>
   </div>
-  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Have you ever helped care for a loved one?</span></div></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Have you ever helped care for a loved one? Share in the chat.</span></div></div>
   <aside class="notes">The Administration for Community Living estimates almost 70 percent of people turning 65 will need some type of long-term services and supports in their remaining years. For a married couple, the odds that at least one of the two will need care are about 90 percent.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Source: Administration for Community Living (almost 70%).</span><span class="pn"></span></footer>
 </section>
 <section class="slide s-prep">
   <header class="hd"><div class="kicker fx">Long-term care</div><h2 class="split">Prepare <em>before</em> care is needed</h2></header>
   <div class="bd"><div class="mid">
-  <div class="three"><div class="card pc fx" style="--d:0.15s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div class="ch">Insurance</div><ul><li>Traditional long-term care</li><li>Hybrid life and care plans</li><li>Annuities with care riders</li></ul></div><div class="card pc fx" style="--d:0.27s"><svg class="ic " viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></svg><div class="ch">Resources</div><ul><li>Savings</li><li>Medicaid, if eligible</li></ul></div><div class="card pc fx" style="--d:0.39s"><svg class="ic " viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M13.5 20c.3-2.8 1.8-4.5 3.5-4.5s3.2 1.7 3.5 4.5"/></svg><div class="ch">Family</div><ul><li>Talk about care wishes</li><li>Power of attorney</li><li>Advance directives</li></ul></div></div>
-  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Have you talked with your family about care wishes?</span></div></div>
-  <aside class="notes">Traditional long-term care insurance may reimburse eligible services, with benefit limits, waiting periods, inflation options and underwriting. Hybrid life and care designs vary, and using care benefits can reduce the death benefit. Some annuities offer care riders with their own costs and conditions. Self-funding works with enough assets. Medicaid is means-tested. Legal planning includes powers of attorney and advance directives. No one-size-fits-all answer, and no product recommendations tonight.</aside>
+  <div class="two opts"><div class="card pc fx" style="--d:0.15s"><div class="opt">Option A</div><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div class="ch">Long-Term Care Plan</div><ul><li>Traditional long-term care</li><li>Hybrid life and care plans</li><li>Annuities with care riders</li></ul></div><div class="card pc fx" style="--d:0.30s"><div class="opt">Option B <span>the default if there is no plan</span></div><svg class="ic " viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></svg><div class="ch">Self-Insure</div><ol><li><i>1</i>HSA (health savings account)</li><li><i>2</i>Retirement savings</li><li><i>3</i>Other savings</li><li><i>4</i>Family care</li><li><i>5</i>Medicaid, if eligible</li></ol></div></div>
+  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Have you talked with your family about your desired plan in the event you're one of the 7 out of 10?</span></div></div>
+  <aside class="notes">There are two ways to pay for care. Option A is a formal long-term care plan. Traditional long-term care insurance may reimburse eligible services, with benefit limits, waiting periods, inflation options and underwriting. Hybrid life and care designs vary, and using care benefits can reduce the death benefit. Some annuities offer care riders with their own costs and conditions. Option B is to self-insure, and it is the default if you do nothing: you pay from an HSA, retirement savings, other savings, family caregivers, or Medicaid if eligible. Medicaid is means-tested. No one-size-fits-all answer, and no product recommendations tonight.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-inc">
   <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Where will your <em>income</em> come from?</h2></header>
   <div class="bd"><div class="mid">
   <div class="incw">
-    <div class="tower"><div class="lay t1 fx" style="--d:0.56s"><b>Social Security and pensions</b><span>Steady monthly checks</span></div><div class="lay t2 fx" style="--d:0.44s"><b>Retirement accounts</b><span>401(k), 403(b), IRA</span></div><div class="lay t3 fx" style="--d:0.32s"><b>Savings and investments</b><span>Your cushion</span></div><div class="lay t4 fx" style="--d:0.20s"><b>Other income</b><span>Annuities, part-time work</span></div></div>
+    <div class="tower"><div class="lay t1 fx" style="--d:0.70s"><b>Social Security</b></div><div class="lay t2 fx" style="--d:0.60s"><b>Pensions</b></div><div class="lay t3 fx" style="--d:0.50s"><b>Retirement accounts</b><span>401(k), 403(b), IRA</span></div><div class="lay t4 fx" style="--d:0.40s"><b>Tax-free accounts</b></div><div class="lay t5 fx" style="--d:0.30s"><b>Savings</b></div><div class="lay t6 fx" style="--d:0.20s"><b>Other income</b><span>Encore career, lifetime income</span></div></div>
     <div class="goal fx" style="--d:.8s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><b>Your monthly income</b><span>Most people need more than one source.</span></div>
   </div>
   </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>How much monthly income will you need?</span></div></div>
-  <aside class="notes">Retirement income may come from several sources. Social Security and some pensions pay ongoing checks. Retirement accounts and savings need a thoughtful withdrawal plan. Annuities may provide contractual income depending on type and terms. Part-time work can help but should not be counted on forever.</aside>
+  <aside class="notes">Retirement income may come from several sources. Social Security and some pensions pay ongoing checks. Retirement accounts and savings need a thoughtful withdrawal plan. Tax-free accounts can give income that is not taxed when it follows the rules. Other income can come from an encore career or from lifetime income, such as some annuities, depending on type and terms. An encore career can help but should not be counted on forever.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-ss">
@@ -1290,8 +1306,8 @@ body{font-family:var(--sans)}
   <div class="bd"><div class="mid">
   <div class="bars3"><div class="bc lo fx" style="--d:0.20s"><div class="st"><b>$1,400</b></div><div class="bar" style="--h:56%"></div><div class="age">Age 62</div><div class="tag">30% less</div></div><div class="bc md fx" style="--d:0.35s"><div class="st"><b>$2,000</b></div><div class="bar" style="--h:81%"></div><div class="age">Age 67</div><div class="tag">Full benefit</div></div><div class="bc hi fx" style="--d:0.50s"><div class="st"><b>$2,480</b></div><div class="bar" style="--h:100%"></div><div class="age">Age 70</div><div class="tag">24% more</div></div></div>
   <div class="band fx" style="--d:.9s"><span>Waiting can mean a bigger check. Also weigh your <b>health</b>, <b>work</b> and <b>spouse</b>.</span></div></div></div>
-  <aside class="notes">If your benefit is $2,000 a month at full retirement age 67: start at 62 and get about $1,400, 30 percent less. Start at 70 and get about $2,480, 24 percent more. Credits stop at 70. Your real benefit depends on your earnings, birth year and claim age. Also think about when you need the money, your health, work plans, taxes, and spousal and survivor benefits.</aside>
-  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Illustration: $2,000 at full retirement age 67. Excludes future cost of living increases. Source: SSA.gov</span><span class="pn"></span></footer>
+  <aside class="notes">The $2,000 is an illustration, not the average benefit. If your benefit is $2,000 a month at full retirement age 67: start at 62 and get about $1,400, 30 percent less. Start at 70 and get about $2,480, 24 percent more. Credits stop at 70. Your real benefit depends on your earnings, birth year and claim age. Also think about when you need the money, your health, work plans, taxes, and spousal and survivor benefits.</aside>
+  <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src">Illustration only: $2,000 at full retirement age 67, not an average benefit. Excludes future cost of living increases. Source: SSA.gov</span><span class="pn"></span></footer>
 </section>
 <section class="slide s-inf">
   <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Will your money keep up with <em>inflation?</em></h2></header>
@@ -1310,9 +1326,9 @@ body{font-family:var(--sans)}
 <section class="slide s-last">
   <header class="hd"><div class="kicker fx">Retirement income</div><h2 class="split">Make your money <em>last</em></h2></header>
   <div class="bd"><div class="mid">
-  <div class="path"><div class="stp fx" style="--d:0.20s"><div class="n">1</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg><b>Budget and emergency cash</b><span>Know needs vs. wants</span></div></div><div class="stp fx" style="--d:0.34s"><div class="n">2</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M12 21v-7M12 14L5 7M12 14l7-7M3 7h4V3M21 7h-4V3"/></svg><b>Diversify</b><span>Don't rely on one thing</span></div></div><div class="stp fx" style="--d:0.48s"><div class="n">3</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan withdrawals</b><span>What to use, and when</span></div></div><div class="stp fx" style="--d:0.62s"><div class="n">4</div><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M6.5 8.5c-2 0-3.5 1.6-3.5 3.5s1.5 3.5 3.5 3.5c3.5 0 7.5-7 11-7 2 0 3.5 1.6 3.5 3.5s-1.5 3.5-3.5 3.5c-3.5 0-7.5-7-11-7z"/></svg><b>Lifetime income</b><span>Checks that don't run out</span></div></div></div>
-  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Which income source would you use first?</span></div></div>
-  <aside class="notes">No universal formula. Separate essential and extra spending. Keep emergency cash. Diversification can reduce concentration risk but cannot guarantee against loss. Withdrawal plans should consider the order of market returns, taxes, swings and longevity. Some annuities offer guaranteed income but may carry fees, surrender charges and limits; guarantees depend on the insurer's claims-paying ability. See a licensed professional for personal advice.</aside>
+  <div class="path nonum"><div class="stp fx" style="--d:0.20s"><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg><b>Budget and emergency cash</b><span>Know needs vs. wants</span></div></div><div class="stp fx" style="--d:0.34s"><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M12 21v-7M12 14L5 7M12 14l7-7M3 7h4V3M21 7h-4V3"/></svg><b>Diversify</b><em class="aa">(Asset Allocation)</em><span>Don't rely on one thing</span></div></div><div class="stp fx" style="--d:0.48s"><div class="card"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan withdrawals</b><span>What to use, and when</span></div></div><div class="stp fx" style="--d:0.62s"><div class="card"><svg class="ic " viewBox="0 0 24 24"><path d="M6.5 8.5c-2 0-3.5 1.6-3.5 3.5s1.5 3.5 3.5 3.5c3.5 0 7.5-7 11-7 2 0 3.5 1.6 3.5 3.5s-1.5 3.5-3.5 3.5c-3.5 0-7.5-7-11-7z"/></svg><b>Lifetime income</b><span>Checks that don't run out</span></div></div></div>
+  </div></div>
+  <aside class="notes">These four are not steps in order. Work on all of them together. No universal formula. Separate essential and extra spending. Keep emergency cash. Diversification can reduce concentration risk but cannot guarantee against loss. Withdrawal plans should consider the order of market returns, taxes, swings and longevity. Some annuities offer guaranteed income but may carry fees, surrender charges and limits; guarantees depend on the insurer's claims-paying ability. See a licensed professional for personal advice.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
 <section class="slide s-pill">
@@ -1323,7 +1339,7 @@ body{font-family:var(--sans)}
     <div class="cols"><div class="col fx" style="--d:0.35s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b>Health</b><span>Medicare</span></div><div class="col fx" style="--d:0.49s"><svg class="ic " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Protection</b><span>Long-term care</span></div><div class="col fx" style="--d:0.63s"><svg class="ic " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.6C14.4 7.6 13.3 7 12 7c-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.2-1.6M12 5v14"/></svg><b>Income</b><span>Money that lasts</span></div></div>
     <div class="base"></div>
   </div>
-  </div><div class="ask fx" style="--d:.9s"><svg class="ic " viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Which pillar needs your attention first?</span></div></div>
+  </div></div>
   <aside class="notes">These three affect each other. Healthcare choices change monthly spending. Care needs can strain money and family. Income decisions decide how well a household handles both. Back to James and Patricia: James needs to coordinate Medicare with work, both need a care conversation, and they need an income plan. The goal is not perfect, it is prepared.</aside>
   <footer class="ft"><span>Living Longer, Planning Smarter</span><span class="src"></span><span class="pn"></span></footer>
 </section>
@@ -1336,9 +1352,8 @@ body{font-family:var(--sans)}
     </div>
     <div class="card contact fx" style="--d:.4s">
       <div class="ch">Let's talk</div>
-      <p class="t"><b>Sharon Rockhead</b><br>Financial Professional and Medicare Specialist</p>
+      <p class="t"><b>Sharon Rockhead</b></p>
       <div class="ci"><svg class="ic " viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><span class="kk">Phone</span><b>973-352-0724</b></div></div>
-      <div class="ci"><svg class="ic " viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><span class="kk">Email</span><b>srock7241@gmail.com</b></div></div>
     </div>
   </div>
   <aside class="notes">Living longer can be a blessing, and planning for those years matters. Medicare, long-term care and retirement income are connected. If you want to talk about your own situation, schedule a free, no-obligation educational consultation. Leave time for general questions. Do not discuss plan-specific benefits during the event.</aside>
