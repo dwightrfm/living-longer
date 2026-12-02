@@ -1101,10 +1101,10 @@ body{font-family:var(--sans)}
 <section class="slide s-vid">
   <header class="hd"><div class="kicker fx">Video</div><h2 class="split">James turns 65: <em>what's next?</em></h2></header>
   <div class="bd">
-    <button class="vcard int fx" style="--d:.2s" data-v="medicare" aria-label="Play video in a new window">
+    <button class="vcard int fx" style="--d:.2s" data-v="medicare" aria-label="Play video in a new tab">
       <img src="img/medicare.jpg" alt="">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="vtag">Opens in a new window</span>
+      <span class="vtag">Opens in a new tab</span>
     </button>
     <div class="vside">
       <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>What should James do next? Review his job's health plan and the Medicare rules before he signs up for anything.</p></div>
@@ -1194,10 +1194,10 @@ body{font-family:var(--sans)}
 <section class="slide s-vid">
   <header class="hd"><div class="kicker fx">Video</div><h2 class="split">Planning for <em>care</em></h2></header>
   <div class="bd">
-    <button class="vcard int fx" style="--d:.2s" data-v="long-term-care" aria-label="Play video in a new window">
+    <button class="vcard int fx" style="--d:.2s" data-v="long-term-care" aria-label="Play video in a new tab">
       <img src="img/long-term-care.jpg" alt="">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="vtag">Opens in a new window</span>
+      <span class="vtag">Opens in a new tab</span>
     </button>
     <div class="vside">
       <div class="card fx" style="--d:.35s"><div class="ch">After the video</div><p>What is the best first step? Talk with family about care wishes before care is needed.</p></div>
@@ -1707,8 +1707,7 @@ go((parseInt(location.hash.slice(1)) || 1) - 1);
   new MutationObserver(()=>{if(np.classList.contains('on'))show();}).observe(document.getElementById('stage'),{subtree:true,attributes:true,attributeFilter:['class']});
   document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',e=>{
     e.stopPropagation();
-    const w=Math.min(1280,screen.availWidth-80),h=Math.round(w*9/16)+60;
-    window.open('video.html?v='+b.dataset.v,'llps_'+b.dataset.v,`popup=yes,width=${w},height=${h},left=${Math.round((screen.availWidth-w)/2)},top=60`);
+    window.open('video.html?v='+b.dataset.v,'_blank');
   }));
 })();
 </script></body></html>
